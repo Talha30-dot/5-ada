@@ -1,6 +1,6 @@
-# Dört Ada
+# Beş Ada
 
-Halis, Talha, Berkant ve Mert'in ortak interaktif CV'si (Unity, WebGL). Ziyaretçi gemiyi sürer, devleri yener, adaları denizden çıkarır ve CV'leri okur.
+Halis, Talha, Berkant, Mert ve Tuğçe'nin ortak interaktif CV'si (Unity, WebGL). Ziyaretçi gemiyi sürer, devleri yener, adaları denizden çıkarır ve CV'leri okur.
 
 ## Hızlı başlangıç
 

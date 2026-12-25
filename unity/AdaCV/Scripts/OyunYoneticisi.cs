@@ -23,6 +23,7 @@ public class OyunYoneticisi : MonoBehaviour
     public OyunDurumu Durum { get; private set; } = OyunDurumu.Baslangic;
     public Ada AktifAda { get; private set; }
     public Istasyon UzerindekiIstasyon { get; private set; }
+    public Esya UzerindekiEsya { get; private set; }
     public bool Atlayarak { get; private set; }
     public bool OyunBasladi { get; private set; }
     /// <summary>Şu an denizden yükselen ada; varsa kamera ona bakar, dümen bekler.</summary>
@@ -36,7 +37,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         if (Durum == OyunDurumu.Deniz) IskeleKontrol();
         if (Durum == OyunDurumu.Ada) TabelaKontrol();
-        else UzerindekiIstasyon = null;
+        else { UzerindekiIstasyon = null; UzerindekiEsya = null; }
     }
 
     void Gec(OyunDurumu yeni) { Durum = yeni; arayuz.DurumDegisti(); }
@@ -120,15 +121,25 @@ public class OyunYoneticisi : MonoBehaviour
         return en;
     }
 
-    // ---- Ada üzerindeki tabelalar ----
+    // ---- Ada üzerindeki tabelalar ve kişisel eşyalar ----
     void TabelaKontrol()
     {
         UzerindekiIstasyon = null;
+        var oncekiEsya = UzerindekiEsya;
+        UzerindekiEsya = null;
         if (!arayuz.AyrintiAcik && !arayuz.FareArayuzde
             && Physics.Raycast(kamera.Kamera.ScreenPointToRay(Girdi.FareKonumu), out RaycastHit h, 200f))
         {
             var i = h.collider.GetComponentInParent<Istasyon>();
             if (i != null && i.ada == AktifAda) UzerindekiIstasyon = i;
+            var e = h.collider.GetComponentInParent<Esya>();
+            if (e != null && e.ada == AktifAda) UzerindekiEsya = e;
+        }
+        if (UzerindekiEsya != null)
+        {
+            if (UzerindekiEsya != oncekiEsya) ses.Cal(Ses.Tur.Tik);
+            arayuz.OzetGoster(UzerindekiEsya.Veri.ad, UzerindekiEsya.Veri.cumle);
+            return;
         }
         arayuz.OzetGoster(UzerindekiIstasyon != null ? UzerindekiIstasyon.Bolum : null);
         if (UzerindekiIstasyon != null && Girdi.FareTiklandi)

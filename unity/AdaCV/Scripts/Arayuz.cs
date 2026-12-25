@@ -169,10 +169,15 @@ public class Arayuz : MonoBehaviour
     // ---- Ada ----
     public void OzetGoster(CvBolumu b)
     {
-        ozetKutusu.SetActive(b != null);
-        if (b == null) return;
-        ozetBaslik.text = b.baslik;
-        ozetYazi.text = b.ozet;
+        if (b == null) ozetKutusu.SetActive(false);
+        else OzetGoster(b.baslik, b.ozet);
+    }
+
+    public void OzetGoster(string baslik, string yazi)
+    {
+        ozetKutusu.SetActive(true);
+        ozetBaslik.text = baslik;
+        ozetYazi.text = yazi;
     }
 
     public void AyrintiAc(CvBolumu b)

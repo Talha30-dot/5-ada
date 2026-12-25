@@ -32,6 +32,7 @@ public static class SahneKur
         Kisi("2_Talha", "Talha", "[Bölümün ve sınıfın]", AdaTemasi.Sehir, KoruyucuTuru.KopekBaligi, "F2A541");
         Kisi("3_Berkant", "Berkant", "[Bölümün ve sınıfın]", AdaTemasi.Spor, KoruyucuTuru.Yengec, "E8583E");
         Kisi("4_Mert", "Mert", "[Bölümün ve sınıfın]", AdaTemasi.Doga, KoruyucuTuru.Ahtapot, "3FA9A0");
+        Kisi("5_Tugce", "Tuğçe", "[Bölümün ve sınıfın]", AdaTemasi.Muzik, KoruyucuTuru.Denizanasi, "3D7DE0");
         AssetDatabase.SaveAssets();
     }
 
@@ -62,7 +63,10 @@ public static class SahneKur
         // Veriler yeni sahneden SONRA okunmalı: sahne değişirken Unity kullanılmayan asset'leri bellekten atar.
         var kisiler = Kisiler();
         foreach (var k in kisiler)
+        {
+            if (k.esyalar.Count > 4) Debug.LogWarning("Ada CV: " + k.ad + " için yalnız ilk 4 eşya kumsala konur.", k);
             if (k.bolumler.Count > 5) Debug.LogWarning("Ada CV: " + k.ad + " için yalnız ilk 5 bölüm tabela olur.", k);
+        }
         Baslat();
         var kok = new GameObject("AdaCV").transform;
         var oyun = kok.gameObject.AddComponent<OyunYoneticisi>();
@@ -75,8 +79,8 @@ public static class SahneKur
         oyun.adalar = new Ada[kisiler.Count];
         for (int i = 0; i < kisiler.Count; i++)
         {
-            // İlk iki ada geminin önünde, diğerleri arkasında başlar.
-            float a = (kisiler.Count == 4 ? new[] { -36f, 36f, 144f, -144f }[i] : -36f + i * 360f / kisiler.Count) * Mathf.Deg2Rad;
+            // Adalar eşit aralıkla dizilir; ilk ikisi geminin önünde başlar.
+            float a = (-36f + i * 360f / kisiler.Count) * Mathf.Deg2Rad;
             oyun.adalar[i] = AdaKur.Kur(kisiler[i], V(Mathf.Sin(a) * AdaUzakligi, 0, Mathf.Cos(a) * AdaUzakligi), adalar);
         }
         Kaliplar(oyun, kok);

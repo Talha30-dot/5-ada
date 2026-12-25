@@ -84,7 +84,9 @@ public class Koruyucu : MonoBehaviour
         Uyanik = true;
         var oyun = OyunYoneticisi.Ornek;
         oyun.ses.Cal(Ses.Tur.Kukreme);
-        oyun.arayuz.Duyur("Adanın koruyucusu uyandı!", "Gemin kendisi ateş eder, sen yalnız sür", 2f);
+        string soz = ada.veri.devinSozu;
+        if (string.IsNullOrWhiteSpace(soz)) oyun.arayuz.Duyur("Adanın koruyucusu uyandı!", "Gemin kendisi ateş eder, sen yalnız sür", 2f);
+        else oyun.arayuz.Duyur("Adanın koruyucusu uyandı!", "\"" + soz.Trim() + "\"", 4f);
         // Önce deniz kabarır, sonra dev suyu yararak çıkar.
         for (float t = 0; t < 0.9f; t += Time.deltaTime)
         {

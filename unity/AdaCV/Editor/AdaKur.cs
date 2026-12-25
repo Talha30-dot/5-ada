@@ -20,7 +20,7 @@ public static class AdaKur
 
         var zemin = Grup("Zemin", kara);
         Parca("Kumsal", Donel("Kumsal", 22, 0.05f, new Vector2(16f, -2.5f), new Vector2(14.2f, 0.5f), new Vector2(12.6f, 1.15f)), Malzeme(Kum), zemin, V(0, 0, 0), Vector3.one);
-        Color yuzey = veri.tema == AdaTemasi.Sehir ? Hex("B9C0C4") : veri.tema == AdaTemasi.Teknoloji ? Hex("5B6B8C") : veri.tema == AdaTemasi.Muzik ? Hex("D79AB4") : Cim;
+        Color yuzey = veri.ozelZemin ? veri.zeminRengi : veri.tema == AdaTemasi.Sehir ? Hex("B9C0C4") : veri.tema == AdaTemasi.Teknoloji ? Hex("5B6B8C") : veri.tema == AdaTemasi.Muzik ? Hex("D79AB4") : Cim;
         Parca("Yuzey", Donel("Yuzey", 18, 0.03f, new Vector2(12.4f, 0.9f), new Vector2(11.6f, Ust)), Malzeme(yuzey), zemin, Vector3.zero, Vector3.one);
         for (int i = 0; i < 9; i++)
         {
@@ -46,6 +46,7 @@ public static class AdaKur
         Bayrak(kara, veri.renk);
         Karakter(veri, kara);
         Tabelalar(ada, kara);
+        Esyalar(ada, kara);
 
         // İsim yazısı
         ada.isim = Grup("Isim", kok, V(0, 15.5f, 0));
@@ -85,14 +86,7 @@ public static class AdaKur
         g.name = "Karakter";
         g.transform.SetParent(kok, false);
         g.transform.localPosition = V(0, Ust, 1.2f);
-        // Boyu ne olursa olsun 4 birime getir, ayağını zemine bastır.
-        var rs = g.GetComponentsInChildren<Renderer>();
-        if (rs.Length > 0)
-        {
-            Bounds Sinir() { var s = rs[0].bounds; foreach (var r in rs) s.Encapsulate(r.bounds); return s; }
-            g.transform.localScale *= 4f / Mathf.Max(0.01f, Sinir().size.y);
-            g.transform.position += Vector3.up * (kok.position.y + Ust - Sinir().min.y);
-        }
+        Oturt(g, 4f, false, kok.position.y + Ust);
         if (veri.karakterAnimasyonu != null)
         {
             var an = g.GetComponentInChildren<Animator>();
@@ -100,6 +94,50 @@ public static class AdaKur
             an.runtimeAnimatorController = veri.karakterAnimasyonu;
             an.applyRootMotion = false;
         }
+    }
+
+    /// <summary>Modeli istenen boya getirir ve ayağını verilen yüksekliğe bastırır. enBuyuk: boy yerine en uzun kenar ölçülür.</summary>
+    static void Oturt(GameObject g, float boy, bool enBuyuk, float zemin)
+    {
+        var rs = g.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return;
+        Bounds Sinir() { var s = rs[0].bounds; foreach (var r in rs) s.Encapsulate(r.bounds); return s; }
+        Vector3 b = Sinir().size;
+        g.transform.localScale *= boy / Mathf.Max(0.01f, enBuyuk ? Mathf.Max(b.x, b.y, b.z) : b.y);
+        g.transform.position += Vector3.up * (zemin - Sinir().min.y);
+    }
+
+    // Eşyalar kumsalda, iskelenin iki yanında durur; tabelaların önünü kapatmaz.
+    static void Esyalar(Ada ada, Transform kok)
+    {
+        float[] acilar = { 21f, -21f, 43f, -43f };
+        for (int i = 0; i < Mathf.Min(acilar.Length, ada.veri.esyalar.Count); i++)
+        {
+            var veri = ada.veri.esyalar[i];
+            var t = Grup("Esya_" + veri.ad, kok, Quaternion.Euler(0, acilar[i], 0) * V(0, 1.05f, 12.7f), V(0, acilar[i] * 0.5f, 0));
+            var e = t.gameObject.AddComponent<Esya>();
+            e.ada = ada;
+            e.sira = i;
+            e.govde = Grup("Govde", t);
+            if (veri.model != null)
+            {
+                var g = (GameObject)PrefabUtility.InstantiatePrefab(veri.model);
+                g.transform.SetParent(e.govde, false);
+                Oturt(g, 1.9f, true, t.position.y);
+            }
+            else Sandik(e.govde, ada.veri.renk);
+            var c = t.gameObject.AddComponent<BoxCollider>();
+            c.center = V(0, 0.95f, 0);
+            c.size = V(2.1f, 1.9f, 1.9f);
+        }
+    }
+
+    static void Sandik(Transform t, Color renk)
+    {
+        Kutu("Govde", Ahsap, t, V(0, 0.45f, 0), V(1.7f, 0.9f, 1.1f));
+        Kutu("Kapak", KoyuAhsap, t, V(0, 1.08f, 0), V(1.8f, 0.36f, 1.2f));
+        foreach (float x in new[] { -0.6f, 0.6f }) Kutu("Kusak", renk, t, V(x, 0.64f, 0), V(0.18f, 1.3f, 1.26f));
+        Kutu("Kilit", Vurgu, t, V(0, 0.85f, 0.6f), V(0.32f, 0.38f, 0.12f));
     }
 
     static void Tabelalar(Ada ada, Transform kok)
@@ -269,5 +307,34 @@ public static class AdaKur
             Kutu("Kuyruk", Koyu, n, V(0.75f, 1.95f, 0), V(0.8f, 0.3f, 0.14f), V(0, 0, -25));
             var d = n.gameObject.AddComponent<Donen>(); d.hiz = Vector3.zero; d.salinim = 0.4f + i * 0.1f;
         }
+        // Davul takımı, hoparlörlerin arasında alçak bir sahnede
+        var dv = Grup("Davul", t, V(0, 0, -5.6f));
+        Parca("Sahne", Silindir, Malzeme(KoyuAhsap), dv, Vector3.zero, V(7f, 0.5f, 5f));
+        Parca("Kasnak", Silindir, Malzeme(renk), dv, V(0, 1.75f, -0.6f), V(2.5f, 1.4f, 2.5f), V(90, 0, 0));
+        Parca("Deri", Silindir, Malzeme(Yelken), dv, V(0, 1.75f, 0.76f), V(2.2f, 0.1f, 2.2f), V(90, 0, 0));
+        foreach (float s in new[] { -1f, 1f })
+        {
+            Parca("Tom", Silindir, Malzeme(renk), dv, V(0.75f * s, 3.05f, 0), V(1.3f, 0.7f, 1.3f), V(12, 0, 0));
+            Parca("TomDeri", Silindir, Malzeme(Yelken), dv, V(0.75f * s, 3.74f, 0.15f), V(1.2f, 0.08f, 1.2f), V(12, 0, 0));
+            Parca("YerDavulu", Silindir, Malzeme(renk), dv, V(2.1f * s, 0.8f, 0.3f), V(1.4f, 1.2f, 1.4f));
+            Parca("YerDeri", Silindir, Malzeme(Yelken), dv, V(2.1f * s, 2f, 0.3f), V(1.3f, 0.08f, 1.3f));
+            Parca("ZilAyak", Silindir, Malzeme(Metal), dv, V(2.3f * s, 0.5f, -1f), V(0.12f, 4f, 0.12f));
+            Parca("Zil", Koni, Malzeme(Vurgu, 0.6f, 0.15f), dv, V(2.3f * s, 4.4f, -1f), V(1.9f, 0.22f, 1.9f), V(14, 0, 0));
+        }
+        // Gitar, ayağında geriye yaslı
+        var gt = Grup("Gitar", t, V(6.5f, 0.25f, 0.4f), V(-12, -18, 0));
+        Parca("Alt", Silindir, Malzeme(Hex("D98A3D")), gt, V(0, 1f, 0), V(2f, 0.45f, 2f), V(90, 0, 0));
+        Parca("Ust", Silindir, Malzeme(Hex("D98A3D")), gt, V(0, 2.1f, 0), V(1.5f, 0.45f, 1.5f), V(90, 0, 0));
+        Parca("Delik", Silindir, Malzeme(Koyu), gt, V(0, 1.75f, 0.02f), V(0.65f, 0.46f, 0.65f), V(90, 0, 0));
+        Kutu("Kopru", KoyuAhsap, gt, V(0, 0.75f, 0.48f), V(0.8f, 0.14f, 0.08f));
+        Kutu("Sap", KoyuAhsap, gt, V(0, 3.5f, 0.42f), V(0.34f, 2.9f, 0.16f));
+        Kutu("Burgu", Koyu, gt, V(0, 5.1f, 0.4f), V(0.55f, 0.7f, 0.16f));
+        Kutu("Ayak", Metal, t, V(6.6f, 0.9f, 0f), V(0.18f, 1.8f, 0.18f), V(-25, -18, 0));
+        // Mikrofon
+        var mk = Grup("Mikrofon", t, V(-5.6f, 0, 0.6f));
+        Parca("Taban", Silindir, Malzeme(Koyu), mk, Vector3.zero, V(1.5f, 0.18f, 1.5f));
+        Parca("Cubuk", Silindir, Malzeme(Metal), mk, V(0, 0.1f, 0), V(0.14f, 3.6f, 0.14f));
+        Parca("Govde", Silindir, Malzeme(Koyu), mk, V(0, 3.5f, -0.1f), V(0.4f, 0.95f, 0.4f), V(35, 0, 0));
+        Parca("Bas", Kure, Malzeme(Metal, 0.5f), mk, V(0, 4.4f, 0.52f), Vector3.one * 0.75f);
     }
 }

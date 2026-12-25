@@ -19,6 +19,7 @@ public static class KoruyucuKur
             case KoruyucuTuru.KopekBaligi: KopekBaligi(k.govde, oynayan); break;
             case KoruyucuTuru.Yengec: Yengec(k.govde, oynayan); break;
             case KoruyucuTuru.Robot: Robot(k.govde, oynayan); break;
+            case KoruyucuTuru.Denizanasi: Denizanasi(k.govde, oynayan); break;
         }
         k.govde.localScale = Vector3.one * k.boy;
         k.oynayan = oynayan.ToArray();
@@ -92,6 +93,24 @@ public static class KoruyucuKur
             }
         }
         Gozler(t, 0.7f, 3.4f, 0.95f, 0.8f);
+    }
+
+    static void Denizanasi(Transform t, List<Transform> oynayan)
+    {
+        Color c = Hex("F08FB4"), koyu = Hex("CF5F8E");
+        Parca("Can", Donel("DenizanasiCan", 12, 0.02f, new Vector2(1.9f, 1.75f), new Vector2(2.55f, 2f), new Vector2(2.35f, 3.1f), new Vector2(1.5f, 4.2f), new Vector2(0, 4.8f)), Malzeme(c), t, Vector3.zero, Vector3.one);
+        Parca("Ic", Silindir, Malzeme(koyu), t, V(0, -0.4f, 0), V(2.2f, 2.4f, 2.2f));
+        // Çanın kenarındaki ışıklı boncuklar
+        for (int i = 0; i < 12; i++) Parca("Boncuk", Kure, Malzeme(Vurgu, 0.1f, 0.5f), t, Quaternion.Euler(0, i * 30, 0) * V(0, 1.9f, 2.5f), Vector3.one * 0.42f);
+        foreach (var p in new[] { V(-1.1f, 3.95f, 0.75f), V(0.9f, 4.2f, 0.5f), V(0, 3.9f, -1.35f) }) Parca("Benek", Kure, Malzeme(Hex("FBD3E1")), t, p, V(0.75f, 0.5f, 0.75f));
+        Gozler(t, 0.85f, 2.9f, 2.15f, 0.95f);
+        for (int i = 0; i < 8; i++)
+        {
+            var kol = Grup("Dokunac", t, Quaternion.Euler(0, 22.5f + i * 45, 0) * V(0, 1.7f, 1.75f), V(0, 22.5f + i * 45, 0));
+            Parca("Ust", Silindir, Malzeme(i % 2 == 0 ? c : koyu), kol, V(0, -1.2f, 0.25f), V(0.5f, 1.3f, 0.5f), V(-12, 0, 0));
+            Parca("Uc", Koni, Malzeme(i % 2 == 0 ? koyu : c), kol, V(0, -1.1f, 0.25f), V(0.5f, 1.6f, 0.5f), V(150, 0, 0));
+            oynayan.Add(kol);
+        }
     }
 
     static void Robot(Transform t, List<Transform> oynayan)

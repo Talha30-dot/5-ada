@@ -10,6 +10,15 @@ public static class ArayuzKur
     static readonly Vector2 Orta = new Vector2(0.5f, 0.5f);
     static Color Saydam(Color c, float a) { c.a = a; return c; }
 
+    // Ada sayısı değişince ekran yazıları da değişsin diye sayılar yazıyla buradan gelir.
+    static string sayi, sayiBuyuk;
+    static void SayiyiAyarla(int n)
+    {
+        string[] s = { "Sıfır", "Bir", "İki", "Üç", "Dört", "Beş", "Altı", "Yedi", "Sekiz", "Dokuz" };
+        sayi = n < s.Length ? s[n] : n.ToString();
+        sayiBuyuk = sayi.ToUpper(new System.Globalization.CultureInfo("tr-TR"));
+    }
+
     static RectTransform Alan(string ad, Transform ust, Vector2 capa, Vector2 konum, Vector2 boy)
     {
         var g = new GameObject(ad, typeof(RectTransform));
@@ -73,6 +82,7 @@ public static class ArayuzKur
 
     public static Arayuz Kur(Transform kok, List<KisiVerisi> kisiler)
     {
+        SayiyiAyarla(kisiler.Count);
         var tuval = new GameObject("Arayuz", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         tuval.layer = 5;
         tuval.transform.SetParent(kok, false);
@@ -111,8 +121,8 @@ public static class ArayuzKur
         Boya(p, Saydam(Lacivert, 0.94f));
         Boya(Alan("Serit", p, sol, Vector2.zero, new Vector2(14, 780)), Vurgu);
         var su = new Vector2(0, 1);
-        Yazi("Baslik", p, "DÖRT ADA", 96, Yelken, su, new Vector2(64, -52), new Vector2(620, 110), TextAnchor.MiddleLeft, true);
-        Yazi("Alt", p, "Dört arkadaş, dört ada, tek deniz.\nDevleri yen, adaları denizden çıkar.", 30, Saydam(Yelken, 0.9f), su, new Vector2(64, -178), new Vector2(620, 90), TextAnchor.UpperLeft);
+        Yazi("Baslik", p, sayiBuyuk + " ADA", 96, Yelken, su, new Vector2(64, -52), new Vector2(620, 110), TextAnchor.MiddleLeft, true);
+        Yazi("Alt", p, sayi + " arkadaş, " + sayi.ToLower(new System.Globalization.CultureInfo("tr-TR")) + " ada, tek deniz.\nDevleri yen, adaları denizden çıkar.", 30, Saydam(Yelken, 0.9f), su, new Vector2(64, -178), new Vector2(620, 90), TextAnchor.UpperLeft);
         Yazi("Tuslar", p, "W A S D ya da ok tuşları: gemiyi sür.\nGemi yaklaşınca kendisi ateş eder.", 26, Hex("A9CBD8"), su, new Vector2(64, -442), new Vector2(620, 80), TextAnchor.UpperLeft);
         Yazi("AdSorusu", p, "Adın ne, kaptan? Yelkenine yazalım.", 26, Yelken, su, new Vector2(64, -290), new Vector2(620, 36), TextAnchor.MiddleLeft, true);
         var kutu = Alan("AdGirisi", p, su, new Vector2(64, -336), new Vector2(592, 76));
@@ -245,7 +255,7 @@ public static class ArayuzKur
         a.listeKapat = Dugme("Kapat", p, "Geri", Hex("D8CDB4"), Lacivert, new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(260, 68), 28);
     }
 
-    /// <summary>Bitiş ekranı: ziyaretçinin adına, dört kişinin imzaladığı belge.</summary>
+    /// <summary>Bitiş ekranı: ziyaretçinin adına, bütün ada sahiplerinin imzaladığı belge.</summary>
     static void Bitis(Arayuz a, RectTransform e, List<KisiVerisi> kisiler)
     {
         a.bitisEkrani = e.gameObject;
@@ -259,7 +269,7 @@ public static class ArayuzKur
         Boya(Alan("IcCerceve", p, Orta, Vector2.zero, new Vector2(1226, 766)), Vurgu);
         Boya(Alan("Ic", p, Orta, Vector2.zero, new Vector2(1220, 760)), Yelken);
 
-        Yazi("Ust", p, "DÖRT ADA DENİZCİLİK", 24, Hex("44606F"), ust, new Vector2(0, -62), new Vector2(900, 34), TextAnchor.MiddleCenter, true);
+        Yazi("Ust", p, sayiBuyuk + " ADA DENİZCİLİK", 24, Hex("44606F"), ust, new Vector2(0, -62), new Vector2(900, 34), TextAnchor.MiddleCenter, true);
         Yazi("Baslik", p, "KAPTANLIK BELGESİ", 68, Lacivert, ust, new Vector2(0, -102), new Vector2(1160, 84), TextAnchor.MiddleCenter, true);
         Yazi("Sayin", p, "Bu belge", 28, Hex("44606F"), ust, new Vector2(0, -212), new Vector2(900, 38));
         a.belgeAd = Yazi("Ad", p, "", 72, Tehlike, ust, new Vector2(0, -254), new Vector2(1120, 92), TextAnchor.MiddleCenter, true);
@@ -269,7 +279,7 @@ public static class ArayuzKur
         a.belgeAd.resizeTextMaxSize = 72;
         a.belgeAd.verticalOverflow = VerticalWrapMode.Truncate;
         Boya(Alan("AdCizgisi", p, ust, new Vector2(0, -352), new Vector2(760, 3)), Vurgu);
-        Yazi("Metin", p, "adlı kaptana, dört adayı da gezip\nekibimizle tanıştığı için teşekkürlerimizle verilmiştir.", 29, Hex("22394A"), ust, new Vector2(0, -372), new Vector2(1100, 90));
+        Yazi("Metin", p, "adlı kaptana, " + sayi.ToLower(new System.Globalization.CultureInfo("tr-TR")) + " adayı da gezip\nekibimizle tanıştığı için teşekkürlerimizle verilmiştir.", 29, Hex("22394A"), ust, new Vector2(0, -372), new Vector2(1100, 90));
 
         // Mühür: üst üste döndürülmüş kareler
         var muhur = Alan("Muhur", p, ust, new Vector2(0, -486), new Vector2(120, 120));
