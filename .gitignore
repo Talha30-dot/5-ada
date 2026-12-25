@@ -1,0 +1,11 @@
+# Depoda yalnız oyun durur.
+# Kişisel fotoğraflar, iptal edilen 3D figür çalışması ve yerel ayarlar yüklenmez.
+/referans/
+/gorsel/
+/sahne/
+/.claude/
+/CLAUDE.md
+/cikti/*.glb
+node_modules/
+.DS_Store
+Thumbs.db

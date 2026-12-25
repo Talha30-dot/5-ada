@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum AdaTemasi { Teknoloji, Sehir, Spor, Doga, Muzik }
+public enum KoruyucuTuru { Ahtapot, KopekBaligi, Yengec, Robot }
+
+[Serializable]
+public class CvBolumu
+{
+    public string baslik = "Eğitim";
+    [Tooltip("Tabelanın üzerine gelince çıkan kısa yazı")]
+    [TextArea(2, 3)] public string ozet = "";
+    [Tooltip("Tabelaya tıklayınca açılan uzun yazı")]
+    [TextArea(5, 14)] public string metin = "";
+    public List<Sprite> fotograflar = new List<Sprite>();
+}
+
+/// <summary>Bir kişinin CV'si ve adasının görünüşü. Kod bilmeden Inspector'dan doldurulur.</summary>
+[CreateAssetMenu(menuName = "Ada CV/Kisi Verisi", fileName = "YeniKisi")]
+public class KisiVerisi : ScriptableObject
+{
+    public string ad = "Ad Soyad";
+    public string unvan = "";
+    [Header("Ada")]
+    public AdaTemasi tema = AdaTemasi.Teknoloji;
+    public KoruyucuTuru koruyucu = KoruyucuTuru.Ahtapot;
+    public Color renk = Color.white;
+    [Header("İsteğe bağlı: adanın ortasında duracak 3D model")]
+    public GameObject karakterModeli;
+    public RuntimeAnimatorController karakterAnimasyonu;
+    [Header("CV bölümleri (en çok 5 tabela)")]
+    public List<CvBolumu> bolumler = new List<CvBolumu>();
+}

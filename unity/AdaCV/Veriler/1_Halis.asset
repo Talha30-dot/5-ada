@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2768e19a431dddf499bf26ae5737a7f2, type: 3}
+  m_Name: 1_Halis
+  m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
+  ad: Halis
+  unvan: "Uluda\u011F \xDCniversitesi B\xD6TE, 2. s\u0131n\u0131f"
+  tema: 0
+  koruyucu: 3
+  renk: {r: 0.48235294, g: 0.36078432, b: 0.8784314, a: 1}
+  karakterModeli: {fileID: 0}
+  karakterAnimasyonu: {fileID: 0}
+  bolumler:
+  - baslik: "E\u011Fitim"
+    ozet: "[Okulun ve b\xF6l\xFCm\xFCn, tek c\xFCmle]"
+    metin: "[\xDCniversite, b\xF6l\xFCm, y\u0131llar]\n\n[Lise, y\u0131llar]\n\n[\xD6ne \xE7\u0131kan dersler]"
+    fotograflar: []
+  - baslik: Deneyim
+    ozet: "[En \xF6nemli deneyimin, tek c\xFCmle]"
+    metin: "[\u0130\u015F, staj ya da g\xF6n\xFCll\xFCl\xFCk: yer, tarih, ne yapt\u0131n]\n\n[Bir tane daha]"
+    fotograflar: []
+  - baslik: Projeler
+    ozet: "[En sevdi\u011Fin proje, tek c\xFCmle]"
+    metin: "[Proje ad\u0131: ne i\u015Fe yar\u0131yor, senin pay\u0131n ne, hangi ara\xE7lar]\n\n[Bir tane daha]"
+    fotograflar: []
+  - baslik: Sertifikalar
+    ozet: "[Ka\xE7 sertifikan var, hangi alanda]"
+    metin: "[Sertifika ad\u0131, kurum, y\u0131l]\n\n[Foto\u011Fraflar\u0131n\u0131 bu b\xF6l\xFCm\xFCn Fotograflar listesine ekle]"
+    fotograflar: []
+  - baslik: "\u0130leti\u015Fim"
+    ozet: '[E-posta ya da LinkedIn]'
+    metin: "[E-posta]\n[LinkedIn ya da GitHub]\n\n[\xC7\u0131kt\u0131 internete konacaksa telefon ve ev adresi yazma]"
+    fotograflar: []
