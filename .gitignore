@@ -6,6 +6,7 @@
 /.claude/
 /CLAUDE.md
 /cikti/*.glb
+/cikti/web/
 node_modules/
 .DS_Store
 Thumbs.db

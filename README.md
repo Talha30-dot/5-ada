@@ -14,3 +14,7 @@ CV doldurma, web'e çıkarma ve sunum notları: [`unity/OKU.md`](unity/OKU.md)
 
 - `unity/AdaCV`: oyunun kodu ve kişi verileri (`Veriler` içinde herkesin ayrı dosyası var)
 - `cikti/AdaCV.unitypackage`: aynı içeriğin Unity'ye hazır paketi
+
+## Yapay zeka ile çalışıyorsan
+
+Önce [`AGENTS.md`](AGENTS.md) dosyasını okut: kod haritası ve ekip kuralları orada.
