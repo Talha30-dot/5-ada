@@ -13,30 +13,46 @@ MonoBehaviour:
   m_Name: 3_Berkant
   m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
   ad: Berkant
-  unvan: "[B\xF6l\xFCm\xFCn ve s\u0131n\u0131f\u0131n]"
-  tema: 2
+  unvan: "Uluda\u011F \xDCniversitesi B\xD6TE, 2. s\u0131n\u0131f"
+  tema: 6
   koruyucu: 2
   renk: {r: 0.9098039, g: 0.34509805, b: 0.24313726, a: 1}
+  ozelZemin: 0
+  zeminRengi: {r: 0.55, g: 0.76, b: 0.4, a: 1}
+  devinSozu: 
+  esyalar:
+  - ad: Iced Matcha Latte ve Kitap
+    cumle: "Iced matcha latte e\u015Fli\u011Finde kitap okumay\u0131 \xE7ok seviyorum."
+    model: {fileID: 0}
+  - ad: Galatasaray
+    cumle: "Tuttu\u011Fum tak\u0131m Galatasaray."
+    model: {fileID: 0}
+  - ad: "Tamir ve Ah\u015Fap At\xF6lyesi"
+    cumle: "Tamir i\u015Fleriyle ve ah\u015Fap i\u015F\xE7ili\u011Fiyle u\u011Fra\u015Fmay\u0131 seviyorum."
+    model: {fileID: 0}
+  - ad: Basketbol ve Kobe Bryant
+    cumle: "Basketbol vazge\xE7ilmezim; idol\xFCm Kobe Bryant."
+    model: {fileID: 0}
   karakterModeli: {fileID: 0}
   karakterAnimasyonu: {fileID: 0}
   bolumler:
   - baslik: "E\u011Fitim"
-    ozet: "[Okulun ve b\xF6l\xFCm\xFCn, tek c\xFCmle]"
-    metin: "[\xDCniversite, b\xF6l\xFCm, y\u0131llar]\n\n[Lise, y\u0131llar]\n\n[\xD6ne \xE7\u0131kan dersler]"
+    ozet: "Bursa Uluda\u011F \xDCniversitesi B\xD6TE 2. s\u0131n\u0131f \xF6\u011Frencisiyim."
+    metin: "Bursa Uluda\u011F \xDCniversitesi \u2014 E\u011Fitim Fak\xFCltesi\nBilgisayar ve \xD6\u011Fretim Teknolojileri E\u011Fitimi (Lisans, 2. s\u0131n\u0131f, devam ediyor)\n2026 y\u0131l\u0131nda yatay ge\xE7i\u015F.\n\nSivas Cumhuriyet \xDCniversitesi \u2014 Bilgisayar M\xFChendisli\u011Fi\n\xDCniversiteye ba\u015Flang\u0131\xE7: 2020.\n\nLise: Rize Pazar Fen Lisesi"
     fotograflar: []
   - baslik: Deneyim
-    ozet: "[En \xF6nemli deneyimin, tek c\xFCmle]"
-    metin: "[\u0130\u015F, staj ya da g\xF6n\xFCll\xFCl\xFCk: yer, tarih, ne yapt\u0131n]\n\n[Bir tane daha]"
+    ozet: "Bey\xE7elik Gestamp'ta BT altyap\u0131s\u0131 ve y\xF6netimi alan\u0131nda staj yapt\u0131m."
+    metin: "Bey\xE7elik Gestamp \u2014 Stajyer\nA\u011Fustos\u2013Eyl\xFCl 2023, Gebze/Kocaeli\nAlanlar: Bilgi teknolojileri altyap\u0131s\u0131 ve BT y\xF6netimi."
     fotograflar: []
   - baslik: Projeler
-    ozet: "[En sevdi\u011Fin proje, tek c\xFCmle]"
-    metin: "[Proje ad\u0131: ne i\u015Fe yar\u0131yor, senin pay\u0131n ne, hangi ara\xE7lar]\n\n[Bir tane daha]"
+    ozet: "Unity ve Godot ile e\u011Fitsel oyunlar ve \xF6\u011Fretim tasar\u0131m\u0131 projeleri geli\u015Ftiriyorum."
+    metin: "Terra'n\u0131n Kaderi: Ekosistem ve besin zinciri konulu Unity 2D e\u011Fitsel oyun projesi. \xDC\xE7 b\xF6lgede dokuz olay, karar se\xE7enekleri ve a\xE7\u0131klay\u0131c\u0131 geri bildirimler.\n\nOrb Rush: Godot ile ekip h\xE2linde geli\u015Ftirilen arcade oyun projesi. 2,5 boyutlu g\xF6rsel yakla\u015F\u0131m ve GitHub \xFCzerinden ortak \xE7al\u0131\u015Fma.\n\nDijital Ayak \u0130zi \u2013 Mozaik Etkisi: Grup h\xE2linde y\xFCr\xFCt\xFClen \xF6\u011Fretim tasar\u0131m\u0131 projesi. Dijital mahremiyet ve payla\u015F\u0131lan bilgilerin birlikte olu\u015Fturdu\u011Fu riskler; 58 kat\u0131l\u0131mc\u0131l\u0131 ihtiya\xE7 analizi.\n\nEtkile\u015Fimli CV: Unity ile WebGL i\xE7in haz\u0131rlanan, e\u011Fitim ve proje bilgilerinin 3D sahne \xFCzerindeki aray\xFCzlerle sunuldu\u011Fu portfolyo \xE7al\u0131\u015Fmas\u0131."
     fotograflar: []
   - baslik: Sertifikalar
-    ozet: "[Ka\xE7 sertifikan var, hangi alanda]"
-    metin: "[Sertifika ad\u0131, kurum, y\u0131l]\n\n[Foto\u011Fraflar\u0131n\u0131 bu b\xF6l\xFCm\xFCn Fotograflar listesine ekle]"
+    ozet: "KOSGEB \u0130leri Seviye Giri\u015Fimcilik sertifikas\u0131na sahibim."
+    metin: "\u0130leri Seviye Giri\u015Fimcilik Sertifikas\u0131 \u2014 KOSGEB, 2020"
     fotograflar: []
   - baslik: "\u0130leti\u015Fim"
-    ozet: '[E-posta ya da LinkedIn]'
-    metin: "[E-posta]\n[LinkedIn ya da GitHub]\n\n[\xC7\u0131kt\u0131 internete konacaksa telefon ve ev adresi yazma]"
+    ozet: "E-posta, GitHub ve LinkedIn \xFCzerinden ula\u015Fabilirsiniz."
+    metin: "E-posta: berkantbayrak08@gmail.com\nGitHub: github.com/berkantbayrak1\nLinkedIn: linkedin.com/in/berkant-bayrak-a35ba71b8"
     fotograflar: []

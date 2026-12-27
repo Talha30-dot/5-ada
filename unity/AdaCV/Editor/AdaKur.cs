@@ -39,8 +39,10 @@ public static class AdaKur
         // Dosya kimliği, CV'deki görünen ad değişse bile sabit kalır.
         bool talha = veri.name == "2_Talha" && veri.tema == AdaTemasi.Sehir;
         bool mert = veri.name == "4_Mert" && veri.tema == AdaTemasi.Doga;
+        bool berkant = veri.tema == AdaTemasi.Berkant || (veri.name == "3_Berkant" && veri.tema == AdaTemasi.Spor);
         if (talha) koseler = KisiselAdalar.Talha(sus);
         else if (mert) koseler = KisiselAdalar.Mert(sus);
+        else if (berkant) koseler = BerkantAdasi.Kur(sus);
         else switch (veri.tema)
         {
             case AdaTemasi.Teknoloji: Teknoloji(sus, veri.renk); break;
@@ -49,9 +51,10 @@ public static class AdaKur
             case AdaTemasi.Doga: Doga(sus, veri.renk); break;
             case AdaTemasi.Muzik: Muzik(sus, veri.renk); break;
             case AdaTemasi.Halis: koseler = HalisAdasi.Kur(sus); break;
+            case AdaTemasi.Berkant: koseler = BerkantAdasi.Kur(sus); break;
         }
 
-        if (!talha && !mert && veri.tema != AdaTemasi.Halis) Bayrak(kara, veri.renk);   // Halis'in kendi bayrakları var
+        if (!talha && !mert && !berkant && veri.tema != AdaTemasi.Halis) Bayrak(kara, veri.renk);   // Özel adaların kendi bayrakları var
         Karakter(veri, kara);
         Tabelalar(ada, kara);
         Esyalar(ada, kara, koseler);
@@ -119,6 +122,14 @@ public static class AdaKur
     // Temanın hazır köşesi varsa eşya kumsala konmaz, cümlesi o köşede çıkar.
     static void Esyalar(Ada ada, Transform kok, List<(Transform kok, Transform govde)> koseler)
     {
+        if (ada.veri.tema == AdaTemasi.Berkant || (ada.veri.name == "3_Berkant" && ada.veri.tema == AdaTemasi.Spor))
+        {
+            while (ada.veri.esyalar.Count < koseler.Count)
+            {
+                ada.veri.esyalar.Add(BerkantAdasi.VarsayilanEsya(ada.veri.esyalar.Count));
+                EditorUtility.SetDirty(ada.veri);
+            }
+        }
         float[] acilar = { 21f, -21f, 43f, -43f };
         for (int i = 0; i < Mathf.Min(acilar.Length, ada.veri.esyalar.Count); i++)
         {

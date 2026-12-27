@@ -61,6 +61,40 @@ public static class Atolye
         return m;
     }
 
+    /// <summary>Şeffaf plastik ya da cam malzeme üretir; içindeki katmanları gösterir.</summary>
+    public static Material SaydamMalzeme(Color renk, float saydamlik = 0.32f, float parlak = 0.88f)
+    {
+        renk.a = saydamlik;
+        string ad = ColorUtility.ToHtmlStringRGB(renk) + "_Saydam_" + Mathf.RoundToInt(saydamlik * 100);
+        if (malzemeler.TryGetValue(ad, out Material m)) return m;
+        string yol = Uretilen + "/Malzemeler/" + ad + ".mat";
+        Shader shader = Shader.Find(GraphicsSettings.currentRenderPipeline != null ? "Universal Render Pipeline/Lit" : "Standard");
+        m = AssetDatabase.LoadAssetAtPath<Material>(yol);
+        if (m == null) { m = new Material(shader); AssetDatabase.CreateAsset(m, yol); }
+        m.shader = shader;
+        if (m.HasProperty("_Surface")) m.SetFloat("_Surface", 1f);
+        if (m.HasProperty("_Blend")) m.SetFloat("_Blend", 0f);
+        if (m.HasProperty("_Mode")) m.SetFloat("_Mode", 3f);
+        if (m.HasProperty("_SrcBlend")) m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+        if (m.HasProperty("_DstBlend")) m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+        if (m.HasProperty("_SrcBlendAlpha")) m.SetInt("_SrcBlendAlpha", (int)BlendMode.One);
+        if (m.HasProperty("_DstBlendAlpha")) m.SetInt("_DstBlendAlpha", (int)BlendMode.OneMinusSrcAlpha);
+        if (m.HasProperty("_ZWrite")) m.SetInt("_ZWrite", 0);
+        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", renk);
+        if (m.HasProperty("_Color")) m.SetColor("_Color", renk);
+        if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", parlak);
+        if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", parlak);
+        m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        m.DisableKeyword("_ALPHATEST_ON");
+        m.EnableKeyword("_ALPHABLEND_ON");
+        m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+        m.SetOverrideTag("RenderType", "Transparent");
+        m.renderQueue = (int)RenderQueue.Transparent;
+        EditorUtility.SetDirty(m);
+        malzemeler[ad] = m;
+        return m;
+    }
+
     // ---- Mesh ----
     static Mesh Kaydet(string anahtar, List<Vector3> kose)
     {
@@ -150,11 +184,17 @@ public static class Atolye
     // Her harf 7 satır: üstte nokta, altta çengel için birer satır pay var. TextMesh'ten farkı, önündeki nesnenin arkasında kalabilmesi.
     static readonly Dictionary<char, string> harfler = new Dictionary<char, string>
     {
-        { 'A', "...,###,#.#,###,#.#,#.#,..." }, { 'B', "...,##.,#.#,##.,#.#,##.,..." }, { 'D', "...,##.,#.#,#.#,#.#,##.,..." }, { 'E', "...,###,#..,##.,#..,###,..." },
-        { 'F', "...,###,#..,##.,#..,#..,..." }, { 'I', ".,#,#,#,#,#,." }, { 'İ', "#,.,#,#,#,#,." }, { 'K', "...,#.#,#.#,##.,#.#,#.#,..." }, { 'N', "....,#..#,##.#,#.##,#..#,#..#,...." },
-        { 'O', "...,###,#.#,#.#,#.#,###,..." }, { 'R', "...,##.,#.#,##.,#.#,#.#,..." }, { 'S', "...,###,#..,###,..#,###,..." }, { 'Ş', "...,###,#..,###,..#,###,.#." },
-        { 'T', "...,###,.#.,.#.,.#.,.#.,..." }, { 'U', "...,#.#,#.#,#.#,#.#,###,..." }, { 'W', ".....,#...#,#...#,#.#.#,##.##,#...#,....." }, { 'Y', "...,#.#,#.#,.#.,.#.,.#.,..." },
-        { '0', "...,###,#.#,#.#,#.#,###,..." }, { '1', "..,.#,##,.#,.#,.#,.." }, { '3', "...,###,..#,.##,..#,###,..." }, { '9', "...,###,#.#,###,..#,###,..." },
+        { 'A', "...,###,#.#,###,#.#,#.#,..." }, { 'B', "...,##.,#.#,##.,#.#,##.,..." }, { 'C', "...,###,#..,#..,#..,###,..." }, { 'Ç', "...,###,#..,#..,#..,###,.#." },
+        { 'D', "...,##.,#.#,#.#,#.#,##.,..." }, { 'E', "...,###,#..,##.,#..,###,..." }, { 'F', "...,###,#..,##.,#..,#..,..." }, { 'G', "....,.###,#...,#.##,#..#,.###,...." },
+        { 'Ğ', ".##.,.###,#...,#.##,#..#,.###,...." }, { 'H', "...,#.#,#.#,###,#.#,#.#,..." }, { 'I', ".,#,#,#,#,#,." }, { 'İ', "#,.,#,#,#,#,." },
+        { 'J', "...,..#,..#,..#,#.#,###,..." }, { 'K', "...,#.#,#.#,##.,#.#,#.#,..." }, { 'L', "...,#..,#..,#..,#..,###,..." }, { 'M', ".....,#...#,##.##,#.#.#,#...#,#...#,....." },
+        { 'N', "....,#..#,##.#,#.##,#..#,#..#,...." }, { 'O', "...,###,#.#,#.#,#.#,###,..." }, { 'Ö', "#.#,###,#.#,#.#,#.#,###,..." }, { 'P', "...,##.,#.#,##.,#..,#..,..." },
+        { 'R', "...,##.,#.#,##.,#.#,#.#,..." }, { 'S', "...,###,#..,###,..#,###,..." }, { 'Ş', "...,###,#..,###,..#,###,.#." }, { 'T', "...,###,.#.,.#.,.#.,.#.,..." },
+        { 'U', "...,#.#,#.#,#.#,#.#,###,..." }, { 'Ü', "#.#,#.#,#.#,#.#,#.#,###,..." }, { 'V', "...,#.#,#.#,#.#,#.#,.#.,..." }, { 'W', ".....,#...#,#...#,#.#.#,##.##,#...#,....." },
+        { 'Y', "...,#.#,#.#,.#.,.#.,.#.,..." }, { 'Z', "...,###,..#,.#.,#..,###,..." }, { ' ', "..,..,..,..,..,..,.." },
+        { '0', "...,###,#.#,#.#,#.#,###,..." }, { '1', "..,.#,##,.#,.#,.#,.." }, { '2', "...,###,..#,###,#..,###,..." }, { '3', "...,###,..#,.##,..#,###,..." },
+        { '4', "...,#.#,#.#,###,..#,..#,..." }, { '5', "...,###,#..,###,..#,###,..." }, { '6', "...,###,#..,###,#.#,###,..." }, { '7', "...,###,..#,..#,.#.,.#.,..." },
+        { '8', "...,###,#.#,###,#.#,###,..." }, { '9', "...,###,#.#,###,..#,###,..." },
     };
 
     public static Mesh PikselYazi(string yazi)

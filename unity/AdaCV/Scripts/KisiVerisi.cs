@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum AdaTemasi { Teknoloji, Sehir, Spor, Doga, Muzik, Halis }
+public enum AdaTemasi { Teknoloji, Sehir, Spor, Doga, Muzik, Halis, Berkant }
 public enum KoruyucuTuru { Ahtapot, KopekBaligi, Yengec, Robot, Denizanasi }
 
 [Serializable]
