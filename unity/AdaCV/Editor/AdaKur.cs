@@ -36,7 +36,12 @@ public static class AdaKur
 
         var sus = Grup("Tema_" + veri.tema, kara, V(0, Ust, 0));
         var koseler = new List<(Transform kok, Transform govde)>();   // kendi süsü olan eşyalar
-        switch (veri.tema)
+        // Dosya kimliği, CV'deki görünen ad değişse bile sabit kalır.
+        bool talha = veri.name == "2_Talha" && veri.tema == AdaTemasi.Sehir;
+        bool mert = veri.name == "4_Mert" && veri.tema == AdaTemasi.Doga;
+        if (talha) koseler = KisiselAdalar.Talha(sus);
+        else if (mert) KisiselAdalar.Mert(sus, ada);
+        else switch (veri.tema)
         {
             case AdaTemasi.Teknoloji: Teknoloji(sus, veri.renk); break;
             case AdaTemasi.Sehir: Sehir(sus, veri.renk); break;
@@ -47,7 +52,7 @@ public static class AdaKur
             case AdaTemasi.Tugce: koseler = TugceAdasi.Kur(sus); break;
         }
 
-        if (koseler.Count == 0) Bayrak(kara, veri.renk);   // kişiye özel adaların kendi süsleri var
+        if (koseler.Count == 0 && !mert) Bayrak(kara, veri.renk);   // kişiye özel adaların kendi süsleri var
         Karakter(veri, kara);
         Tabelalar(ada, kara);
         Esyalar(ada, kara, koseler);
