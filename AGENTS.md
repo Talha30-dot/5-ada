@@ -4,7 +4,7 @@ Bu dosya, bu depoda çalışacak yapay zeka yardımcıları (Claude Code, Codex,
 
 ## Proje
 
-"Beş Ada": Halis, Talha, Berkant, Mert ve Tuğçe'nin ortak interaktif CV oyunu. Unity 6 (6000.6.5f1), Universal 3D (URP), hedef WebGL. Grup ödevidir. Depo adı `dort-ada`, ilk sürümden kaldı; oyunda 5 ada var.
+"Beş Ada": Halis, Talha, Berkant, Mert ve Tuğçe'nin ortak interaktif CV oyunu. Unity 6 (6000.6.5f1), Universal 3D (URP), hedef WebGL. Grup ödevidir. Depo adı `5-ada` (eski adı `dort-ada`). Yayınlanan web sürümü `docs` klasöründedir; kod değişince kendiliğinden yenilenmez.
 
 Akış: ziyaretçi adını yazar (yelkende görünür) → gemiyi sürer → sise yaklaşınca dev koruyucu çıkar → gemi kendisi ateş eder → üç isabette dev batar, ada yükselir → iskeleye yanaşıp tabelalardan CV okunur → bütün adalara bakınca Kaptanlık Belgesi çıkar. CV'ler oyun oynamadan listeden de açılabilir. Gemi batmaz.
 
