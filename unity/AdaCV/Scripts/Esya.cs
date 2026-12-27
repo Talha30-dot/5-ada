@@ -8,7 +8,8 @@ public class Esya : MonoBehaviour
     public Transform govde;
     float vurgu;
 
-    public KisiselEsya Veri => ada.veri.esyalar[sira];
+    public KisiselEsya temaEsyasi;
+    public KisiselEsya Veri => sira < 0 ? temaEsyasi : ada.veri.esyalar[sira];
 
     void Update()
     {

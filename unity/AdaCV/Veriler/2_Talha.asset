@@ -13,30 +13,43 @@ MonoBehaviour:
   m_Name: 2_Talha
   m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
   ad: Talha
-  unvan: "[B\xF6l\xFCm\xFCn ve s\u0131n\u0131f\u0131n]"
+  unvan: Muhammed Talha Çalım · BÖTE 2. sınıf
   tema: 1
   koruyucu: 1
   renk: {r: 0.9490196, g: 0.64705884, b: 0.25490198, a: 1}
+  ozelZemin: 1
+  zeminRengi: {r: 0.45, g: 0.73, b: 0.53, a: 1}
+  devinSozu: "Messi gibi çalım atabilir misin kaptan?"
+  esyalar:
+  - ad: Cami avlusu
+    cumle: "Namazdan sonra avluda buluşalım. Çaylar benden!"
+    model: {fileID: 0}
+  - ad: Messi 10
+    cumle: "Soyadım Çalım, favorim Messi. Başka kim olabilirdi ki?"
+    model: {fileID: 0}
+  - ad: Yapay zekâ atölyesi
+    cumle: "El sallarsan selamını alırım ama sunumum da bir slayt ilerleyebilir!"
+    model: {fileID: 0}
   karakterModeli: {fileID: 0}
   karakterAnimasyonu: {fileID: 0}
   bolumler:
-  - baslik: "E\u011Fitim"
-    ozet: "[Okulun ve b\xF6l\xFCm\xFCn, tek c\xFCmle]"
-    metin: "[\xDCniversite, b\xF6l\xFCm, y\u0131llar]\n\n[Lise, y\u0131llar]\n\n[\xD6ne \xE7\u0131kan dersler]"
+  - baslik: Eğitim
+    ozet: "Bursa Uludağ Üniversitesi BÖTE bölümünde 2. sınıftayım."
+    metin: "Bursa Uludağ Üniversitesinde Bilgisayar ve Öğretim Teknolojileri Öğretmenliği okuyorum.\n\n2026’da Siliconmade Academy’nin 20 haftalık (184 saat) Mobil Frontend Uzmanlık Programı’na katıldım. Software Persona’da SQL, JavaScript, backend ve mobil uygulama geliştirme üzerine çalıştım.\n\n2025’te Siliconmade Academy’de Temel Programlama (TP218) eğitimi aldım."
     fotograflar: []
-  - baslik: Deneyim
-    ozet: "[En \xF6nemli deneyimin, tek c\xFCmle]"
-    metin: "[\u0130\u015F, staj ya da g\xF6n\xFCll\xFCl\xFCk: yer, tarih, ne yapt\u0131n]\n\n[Bir tane daha]"
+  - baslik: Beceriler
+    ozet: "Mobil ve web uygulamaları geliştiriyor, bilgisayarlı görüyle uğraşıyorum."
+    metin: "Mobil uygulamalarda React Native, Expo ve TypeScript kullanıyorum. Web arayüzlerini React, JavaScript, HTML ve CSS ile geliştiriyorum.\n\nVeri ve araçlar\nFirebase, REST API, AsyncStorage, Git, GitHub ve npm\n\nTemel düzeyde Python ve C biliyorum. Python ile kamera görüntüsünden el hareketlerini tanıyan bir sunum aracı geliştirdim."
     fotograflar: []
   - baslik: Projeler
-    ozet: "[En sevdi\u011Fin proje, tek c\xFCmle]"
-    metin: "[Proje ad\u0131: ne i\u015Fe yar\u0131yor, senin pay\u0131n ne, hangi ara\xE7lar]\n\n[Bir tane daha]"
+    ozet: "Kameraya elimi göstererek slaytları değiştirebiliyorum."
+    metin: "Gesture Slide Control\nPython, OpenCV ve MediaPipe ile her elde 21 noktayı izledim. Yanlış slayt geçişlerini azaltmak için dört ardışık kareyi karşılaştırdım.\n\nWalleta\nGelir ve gider kayıtlarını ekleme, düzenleme ve silme işlevlerini geliştirdim. Firebase ayarlı değilse verileri AsyncStorage ile cihazda sakladım.\n\nFurnito\nMobilya kataloğunda ürün kartlarını, detay sayfalarına geçişi, favorileri ve sepeti geliştirdim.\n\nRecipe Explorer\nDummyJSON’dan aldığım tarifleri farklı ekranlara uyum sağlayan kartlarda gösterdim."
     fotograflar: []
   - baslik: Sertifikalar
-    ozet: "[Ka\xE7 sertifikan var, hangi alanda]"
-    metin: "[Sertifika ad\u0131, kurum, y\u0131l]\n\n[Foto\u011Fraflar\u0131n\u0131 bu b\xF6l\xFCm\xFCn Fotograflar listesine ekle]"
+    ozet: "Mobil geliştirme, ofis araçları ve yapay zekâ alanındaki belgelerim."
+    metin: "Aralık 2026 · Software Persona\nYazılım Mesleki Gelişim Programı, 20. dönem, 40 saat\n\n17 Mayıs 2026 · Siliconmade Academy\nMobile Frontend Training başarı sertifikası\n\nOcak 2026 · BTK Akademi\nMicrosoft Excel Temelleri, Word Temelleri ve PowerPoint\n\n21 Ekim 2025 · Yapay Zeka Topluluğu\nYapay Zekâ Zirvesi katılım sertifikası\n\n23 Aralık 2021 · SHGM\nİHA-0 ve İHA-1 sportif / amatör pilot kayıt onayları"
     fotograflar: []
-  - baslik: "\u0130leti\u015Fim"
-    ozet: '[E-posta ya da LinkedIn]'
-    metin: "[E-posta]\n[LinkedIn ya da GitHub]\n\n[\xC7\u0131kt\u0131 internete konacaksa telefon ve ev adresi yazma]"
+  - baslik: İletişim
+    ozet: "Projelerimi GitHub’da Talha30-dot hesabında bulabilirsin."
+    metin: "Muhammed Talha Çalım\nBursa, Türkiye\n\ncalimtalha07@gmail.com\ngithub.com/Talha30-dot\n\nCV ve sertifika galerim\nhttps://talha30-dot.github.io/Talha30-dot/cv/"
     fotograflar: []
