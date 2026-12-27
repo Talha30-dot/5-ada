@@ -115,6 +115,59 @@ public static class Atolye
     public static Mesh Tas => Donel("Tas", 7, 0.16f, new Vector2(0.45f, 0), new Vector2(0.5f, 0.3f), new Vector2(0.3f, 0.7f), new Vector2(0, 0.8f));
     public static Mesh Kristal => Donel("Kristal", 6, 0, new Vector2(0, -0.6f), new Vector2(0.45f, 0), new Vector2(0, 0.6f));
 
+    /// <summary>Yere serili halka. adim ve faz ile dilimlerin yalnız bir kısmı çizilir (bordür gibi).</summary>
+    public static Mesh Halka(string ad, float ic, float dis, int kenar, int adim = 1, int faz = 0)
+    {
+        if (meshler.TryGetValue(ad, out Mesh hazir)) return hazir;
+        var v = new List<Vector3>();
+        Vector3 N(float r, int i) { float a = 2 * Mathf.PI * i / kenar; return new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); }
+        for (int i = faz; i < kenar; i += adim)
+            v.AddRange(new[] { N(ic, i), N(dis, i + 1), N(dis, i), N(ic, i), N(ic, i + 1), N(dis, i + 1) });
+        return Kaydet(ad, v);
+    }
+
+    /// <summary>Satırlardaki bir harfin karelerinden, +Z'ye bakan düz resim. Bir kare 1 birimdir, resim ortalanır.</summary>
+    public static Mesh Piksel(string ad, string[] satirlar, char harf)
+    {
+        if (meshler.TryGetValue(ad, out Mesh hazir)) return hazir;
+        var v = new List<Vector3>();
+        float en = satirlar[0].Length / 2f, boy = satirlar.Length / 2f;
+        for (int j = 0; j < satirlar.Length; j++)
+            for (int i = 0; i < satirlar[j].Length; i++)
+            {
+                if (satirlar[j][i] != harf) continue;
+                int son = i;
+                while (son + 1 < satirlar[j].Length && satirlar[j][son + 1] == harf) son++;
+                // Önden bakınca +X soldadır
+                float sol = en - i, sag = en - son - 1, ust = boy - j, alt = ust - 1;
+                Vector3 a = new Vector3(sag, alt, 0), b = new Vector3(sol, alt, 0), c = new Vector3(sol, ust, 0), d = new Vector3(sag, ust, 0);
+                v.AddRange(new[] { a, b, c, a, c, d });
+                i = son;
+            }
+        return Kaydet(ad, v);
+    }
+
+    // Her harf 7 satır: üstte nokta, altta çengel için birer satır pay var. TextMesh'ten farkı, önündeki nesnenin arkasında kalabilmesi.
+    static readonly Dictionary<char, string> harfler = new Dictionary<char, string>
+    {
+        { 'A', "...,###,#.#,###,#.#,#.#,..." }, { 'B', "...,##.,#.#,##.,#.#,##.,..." }, { 'D', "...,##.,#.#,#.#,#.#,##.,..." }, { 'E', "...,###,#..,##.,#..,###,..." },
+        { 'F', "...,###,#..,##.,#..,#..,..." }, { 'I', ".,#,#,#,#,#,." }, { 'İ', "#,.,#,#,#,#,." }, { 'K', "...,#.#,#.#,##.,#.#,#.#,..." }, { 'N', "....,#..#,##.#,#.##,#..#,#..#,...." },
+        { 'O', "...,###,#.#,#.#,#.#,###,..." }, { 'R', "...,##.,#.#,##.,#.#,#.#,..." }, { 'S', "...,###,#..,###,..#,###,..." }, { 'Ş', "...,###,#..,###,..#,###,.#." },
+        { 'T', "...,###,.#.,.#.,.#.,.#.,..." }, { 'U', "...,#.#,#.#,#.#,#.#,###,..." }, { 'W', ".....,#...#,#...#,#.#.#,##.##,#...#,....." }, { 'Y', "...,#.#,#.#,.#.,.#.,.#.,..." },
+        { '0', "...,###,#.#,#.#,#.#,###,..." }, { '1', "..,.#,##,.#,.#,.#,.." }, { '3', "...,###,..#,.##,..#,###,..." }, { '9', "...,###,#.#,###,..#,###,..." },
+    };
+
+    public static Mesh PikselYazi(string yazi)
+    {
+        var satirlar = new string[7];
+        for (int i = 0; i < yazi.Length; i++)
+        {
+            var h = harfler[yazi[i]].Split(',');
+            for (int j = 0; j < 7; j++) satirlar[j] += (i > 0 ? "." : "") + h[j];
+        }
+        return Piksel("Yazi_" + yazi, satirlar, '#');
+    }
+
     /// <summary>Tekne gövdesi: kıçtan (-z) buruna (+z) kesitler.</summary>
     public static Mesh Tekne()
     {

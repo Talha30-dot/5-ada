@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using static Atolye;
@@ -34,6 +35,7 @@ public static class AdaKur
             foreach (float z in new[] { 13f, 15.6f, 18.2f }) Parca("Direk", Silindir, Malzeme(KoyuAhsap), iskele, V(x, -1.5f, z), V(0.3f, 3.4f, 0.3f));
 
         var sus = Grup("Tema_" + veri.tema, kara, V(0, Ust, 0));
+        var koseler = new List<(Transform kok, Transform govde)>();   // kendi süsü olan eşyalar
         switch (veri.tema)
         {
             case AdaTemasi.Teknoloji: Teknoloji(sus, veri.renk); break;
@@ -41,12 +43,13 @@ public static class AdaKur
             case AdaTemasi.Spor: Spor(sus, veri.renk); break;
             case AdaTemasi.Doga: Doga(sus, veri.renk); break;
             case AdaTemasi.Muzik: Muzik(sus, veri.renk); break;
+            case AdaTemasi.Halis: koseler = HalisAdasi.Kur(sus); break;
         }
 
-        Bayrak(kara, veri.renk);
+        if (veri.tema != AdaTemasi.Halis) Bayrak(kara, veri.renk);   // Halis'in kendi bayrakları var
         Karakter(veri, kara);
         Tabelalar(ada, kara);
-        Esyalar(ada, kara);
+        Esyalar(ada, kara, koseler);
 
         // İsim yazısı
         ada.isim = Grup("Isim", kok, V(0, 15.5f, 0));
@@ -108,11 +111,20 @@ public static class AdaKur
     }
 
     // Eşyalar kumsalda, iskelenin iki yanında durur; tabelaların önünü kapatmaz.
-    static void Esyalar(Ada ada, Transform kok)
+    // Temanın hazır köşesi varsa eşya kumsala konmaz, cümlesi o köşede çıkar.
+    static void Esyalar(Ada ada, Transform kok, List<(Transform kok, Transform govde)> koseler)
     {
         float[] acilar = { 21f, -21f, 43f, -43f };
         for (int i = 0; i < Mathf.Min(acilar.Length, ada.veri.esyalar.Count); i++)
         {
+            if (i < koseler.Count)
+            {
+                var k = koseler[i].kok.gameObject.AddComponent<Esya>();
+                k.ada = ada;
+                k.sira = i;
+                k.govde = koseler[i].govde;
+                continue;
+            }
             var veri = ada.veri.esyalar[i];
             var t = Grup("Esya_" + veri.ad, kok, Quaternion.Euler(0, acilar[i], 0) * V(0, 1.05f, 12.7f), V(0, acilar[i] * 0.5f, 0));
             var e = t.gameObject.AddComponent<Esya>();
@@ -164,8 +176,12 @@ public static class AdaKur
             ist.yazi = yazi.gameObject;
             ist.ikon = Parca("Isaret", Kristal, Malzeme(Vurgu, 0.1f, 0.4f), t, V(0, 3.6f, 0), V(0.9f, 0.9f, 0.9f)).transform;
             var c = t.gameObject.AddComponent<BoxCollider>();
-            c.center = V(0, 2f, 0);
-            c.size = V(4.3f, 4.2f, 1f);
+            c.center = V(0, 1.4f, 0);
+            c.size = V(4.3f, 2.8f, 1f);
+            // İşaretin kendi alanı ayrı: levhanın üstündeki boşluktan arkadaki eşya seçilebilsin
+            var ci = t.gameObject.AddComponent<BoxCollider>();
+            ci.center = V(0, 3.6f, 0);
+            ci.size = V(1f, 1.2f, 1f);
         }
     }
 

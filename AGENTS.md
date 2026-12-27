@@ -38,6 +38,7 @@ Sahne elle düzenlenmez. **Ada CV > Hizli Kur** (ya da Kurucu Penceresi'ndeki **
 |---|---|
 | `SahneKur.cs` | Ana kurucu: ışık, kamera, deniz, gemi, adalar, kalıplar. Örnek veriler de burada |
 | `AdaKur.cs` | Ada zemini, tema süsleri, tabelalar, iskele, sis, kişisel eşyalar |
+| `HalisAdasi.cs` | Yalnız Halis'in adası (tema: `Halis`): F1 pisti, oyun köşesi, Beşiktaş köşesi |
 | `KoruyucuKur.cs` | Beş dev modelinin kurulumu |
 | `ArayuzKur.cs` | Bütün ekranlar ve Kaptanlık Belgesi |
 | `Atolye.cs` | Renk paleti, malzeme, low-poly mesh ve parça ekleme araçları |
@@ -55,6 +56,7 @@ Sahne elle düzenlenmez. **Ada CV > Hizli Kur** (ya da Kurucu Penceresi'ndeki **
 | `KisiVerisi.cs` | Bir kişinin CV ve ada verisi (ScriptableObject) |
 | `Deniz.cs` | Dalgalı deniz; yüzen her şey aynı dalga fonksiyonunu kullanır |
 | `Istasyon.cs`, `Esya.cs` | Tıklanan tabela ve üzerine gelinen eşya |
+| `YarisArabasi.cs` | Halis'in pistinde tur atan araba; üzerine gelinince durur |
 | `Girdi.cs` | Klavye ve fare (yeni ve eski Input sistemi) |
 | `KameraTakip.cs`, `Ses.cs`, `Gulle.cs`, `Parca.cs`, `Donen.cs` | Kamera, ses, mermi, parçacık, dönen süs |
 
@@ -66,6 +68,7 @@ Her kişinin tek dosyası var: `unity/AdaCV/Veriler/` içinde `1_Halis`, `2_Talh
 - CV bilgisi uydurma. Kullanıcı vermediyse `[köşeli parantezli]` yer tutucu kalsın.
 - CV'yi tercihen Unity'de **Ada CV > Kurucu Penceresi**'nden doldurt. `.asset` elle düzenlenirse Unity'nin YAML biçimini ve `m_Script` satırını bozma.
 - Sınırlar: en çok 5 bölüm (tabela), en çok 4 kişisel eşya.
+- `Halis` temasında ilk üç eşya kumsala konmaz; cümleleri sırayla oyun, Formula 1 ve Beşiktaş köşesinde çıkar. Sırayı değiştirme.
 - Oyun internete konacağı için telefon ve ev adresi yazdırma.
 - Ad, unvan, tema, koruyucu, renk, zemin, eşya sayısı, eşya modeli ya da bölüm başlığı değişince sahne yeniden kurulmalıdır. Özet, metin, fotoğraf, devin sözü ve eşya cümlesi için gerekmez.
 

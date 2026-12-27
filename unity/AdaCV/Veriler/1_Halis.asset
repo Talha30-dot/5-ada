@@ -14,9 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
   ad: Halis
   unvan: "Uluda\u011F \xDCniversitesi B\xD6TE, 2. s\u0131n\u0131f"
-  tema: 0
+  tema: 5
   koruyucu: 3
-  renk: {r: 0.48235294, g: 0.36078432, b: 0.8784314, a: 1}
+  renk: {r: 0.8352941, g: 0, b: 0.10980392, a: 1}
+  ozelZemin: 0
+  zeminRengi: {r: 0.55, g: 0.76, b: 0.4, a: 1}
+  devinSozu: 
+  esyalar:
+  - ad: Oyun
+    cumle: "Oyun yapmay\u0131 da oynamay\u0131 da \xE7ok seviyorum."
+    model: {fileID: 0}
+  - ad: Formula 1
+    cumle: "Formula 1 izlemeyi \xE7ok seviyorum. Tak\u0131m\u0131m Ferrari."
+    model: {fileID: 0}
+  - ad: "Be\u015Fikta\u015F"
+    cumle: "Futbolda en sevdi\u011Fim tak\u0131m Be\u015Fikta\u015F."
+    model: {fileID: 0}
   karakterModeli: {fileID: 0}
   karakterAnimasyonu: {fileID: 0}
   bolumler:

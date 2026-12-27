@@ -28,7 +28,7 @@ public static class SahneKur
 
     static void OrnekVeriler()
     {
-        Kisi("1_Halis", "Halis", "Uludağ Üniversitesi BÖTE, 2. sınıf", AdaTemasi.Teknoloji, KoruyucuTuru.Robot, "7B5CE0");
+        Kisi("1_Halis", "Halis", "Uludağ Üniversitesi BÖTE, 2. sınıf", AdaTemasi.Halis, KoruyucuTuru.Robot, "D5001C");
         Kisi("2_Talha", "Talha", "[Bölümün ve sınıfın]", AdaTemasi.Sehir, KoruyucuTuru.KopekBaligi, "F2A541");
         Kisi("3_Berkant", "Berkant", "[Bölümün ve sınıfın]", AdaTemasi.Spor, KoruyucuTuru.Yengec, "E8583E");
         Kisi("4_Mert", "Mert", "[Bölümün ve sınıfın]", AdaTemasi.Doga, KoruyucuTuru.Ahtapot, "3FA9A0");
