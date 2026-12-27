@@ -19,16 +19,6 @@ public static class HalisAdasi
         return new List<(Transform, Transform)> { OyunKosesi(merkez), Formula1(merkez), Besiktas(merkez) };
     }
 
-    static void Carpisma(Transform t, Vector3 orta, Vector3 boy)
-    {
-        var c = t.gameObject.AddComponent<BoxCollider>();
-        c.center = orta;
-        c.size = boy;
-    }
-
-    static void Yazi(string yazi, Color renk, Transform t, Vector3 konum, float piksel, Vector3 aci = default)
-        => Parca("Yazi_" + yazi, PikselYazi(yazi), Malzeme(renk), t, konum, Vector3.one * piksel, aci);
-
     // ---- Formula 1 ----
     static (Transform, Transform) Formula1(Transform t)
     {

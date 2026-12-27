@@ -126,6 +126,32 @@ public static class Atolye
         return Kaydet(ad, v);
     }
 
+    /// <summary>Kalın levha: üst yüzü y = 0'da, yere paralel. Köşeler (x, z) saat yönünün tersine; her köşe ortadan görünmelidir.</summary>
+    public static Mesh Levha(string ad, float kalinlik, Vector2[] kose)
+    {
+        if (meshler.TryGetValue(ad, out Mesh hazir)) return hazir;
+        var v = new List<Vector3>();
+        Vector3 N(int i, float y) { var k = kose[i % kose.Length]; return new Vector3(k.x, y, k.y); }
+        for (int i = 0; i < kose.Length; i++)
+        {
+            Vector3 a = N(i, 0), b = N(i + 1, 0), c = N(i, -kalinlik), d = N(i + 1, -kalinlik);
+            v.AddRange(new[] { Vector3.zero, b, a, c, b, d, c, a, b, Vector3.down * kalinlik, c, d });
+        }
+        return Kaydet(ad, v);
+    }
+
+    /// <summary>Döndürme gövdesinin yalnız bir dilimi (kask vizörü gibi). Açılar derece; 90 öne (+Z) bakar.</summary>
+    public static Mesh Dilim(string ad, float bas, float son, int kenar, params Vector2[] profil)
+    {
+        if (meshler.TryGetValue(ad, out Mesh hazir)) return hazir;
+        var v = new List<Vector3>();
+        Vector3 N(int j, int i) { float a = Mathf.Lerp(bas, son, (float)i / kenar) * Mathf.Deg2Rad; return new Vector3(Mathf.Cos(a) * profil[j].x, profil[j].y, Mathf.Sin(a) * profil[j].x); }
+        for (int j = 0; j < profil.Length - 1; j++)
+            for (int i = 0; i < kenar; i++)
+                v.AddRange(new[] { N(j, i), N(j + 1, i + 1), N(j, i + 1), N(j, i), N(j + 1, i), N(j + 1, i + 1) });
+        return Kaydet(ad, v);
+    }
+
     /// <summary>Satırlardaki bir harfin karelerinden, +Z'ye bakan düz resim. Bir kare 1 birimdir, resim ortalanır.</summary>
     public static Mesh Piksel(string ad, string[] satirlar, char harf)
     {
@@ -151,6 +177,7 @@ public static class Atolye
     static readonly Dictionary<char, string> harfler = new Dictionary<char, string>
     {
         { 'A', "...,###,#.#,###,#.#,#.#,..." }, { 'B', "...,##.,#.#,##.,#.#,##.,..." }, { 'D', "...,##.,#.#,#.#,#.#,##.,..." }, { 'E', "...,###,#..,##.,#..,###,..." },
+        { 'Ç', "...,###,#..,#..,#..,###,.#." }, { 'Ğ', ".##.,....,####,#...,#..#,####,...." }, { 'P', "...,###,#.#,###,#..,#..,..." },
         { 'F', "...,###,#..,##.,#..,#..,..." }, { 'I', ".,#,#,#,#,#,." }, { 'İ', "#,.,#,#,#,#,." }, { 'K', "...,#.#,#.#,##.,#.#,#.#,..." }, { 'N', "....,#..#,##.#,#.##,#..#,#..#,...." },
         { 'O', "...,###,#.#,#.#,#.#,###,..." }, { 'R', "...,##.,#.#,##.,#.#,#.#,..." }, { 'S', "...,###,#..,###,..#,###,..." }, { 'Ş', "...,###,#..,###,..#,###,.#." },
         { 'T', "...,###,.#.,.#.,.#.,.#.,..." }, { 'U', "...,#.#,#.#,#.#,#.#,###,..." }, { 'W', ".....,#...#,#...#,#.#.#,##.##,#...#,....." }, { 'Y', "...,#.#,#.#,.#.,.#.,.#.,..." },
@@ -231,6 +258,17 @@ public static class Atolye
 
     public static GameObject Kutu(string ad, Color renk, Transform ebeveyn, Vector3 konum, Vector3 boy, Vector3 aci = default)
         => Parca(ad, Kup, Malzeme(renk), ebeveyn, konum, boy, aci);
+
+    /// <summary>Farenin eşyayı seçebildiği alan.</summary>
+    public static void Carpisma(Transform t, Vector3 orta, Vector3 boy)
+    {
+        var c = t.gameObject.AddComponent<BoxCollider>();
+        c.center = orta;
+        c.size = boy;
+    }
+
+    public static void Yazi(string yazi, Color renk, Transform t, Vector3 konum, float piksel, Vector3 aci = default)
+        => Parca("Yazi_" + yazi, PikselYazi(yazi), Malzeme(renk), t, konum, Vector3.one * piksel, aci);
 
     public static Font YaziTipi => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
