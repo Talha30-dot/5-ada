@@ -6,16 +6,13 @@ using static Atolye;
 /// Her köşe, verideki aynı sıradaki kişisel eşyanın cümlesini gösterir: 0 oyun, 1 Formula 1, 2 Beşiktaş.</summary>
 public static class HalisAdasi
 {
-    static readonly Color Siyah = Hex("17181C"), Beyaz = Hex("F7F7F5"), Kirmizi = Hex("D5001C"), Sari = Hex("FFD200"), Asfalt = Hex("4A4F57");
-    const float PistYaricapi = 7.2f, Yukselti = 1.2f;   // pist, tabelaların arkasında kaybolmasın diye yüksekte
+    static readonly Color Siyah = Hex("17181C"), Beyaz = Hex("F7F7F5"), Kirmizi = Hex("D5001C"), Sari = Hex("FFD200");
+    const float PistYaricapi = 7.2f;
     static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
 
     // Kameradan bakınca +X soldadır, +Z öndedir. Tabelalar önde durur.
-    public static List<(Transform kok, Transform govde)> Kur(Transform t)
+    public static List<(Transform kok, Transform govde)> Kur(Transform merkez)
     {
-        var merkez = Grup("Merkez", t, V(0, Yukselti, -2.2f));
-        Parca("SetDuvari", Donel("PistSetDuvari", 48, 0, new Vector2(8.95f, -Yukselti - 0.6f), new Vector2(8.85f, -0.12f)), Malzeme(Kaya), merkez, Vector3.zero, Vector3.one);
-        Parca("SetUstu", Donel("PistSetUstu", 48, 0, new Vector2(8.95f, -0.12f), new Vector2(8.95f, 0)), Malzeme(Cim), merkez, Vector3.zero, Vector3.one);
         return new List<(Transform, Transform)> { OyunKosesi(merkez), Formula1(merkez), Besiktas(merkez) };
     }
 
@@ -33,14 +30,6 @@ public static class HalisAdasi
     static (Transform, Transform) Formula1(Transform t)
     {
         var kok = Grup("Formula1", t);
-        Parca("Asfalt", Halka("PistAsfalt", 5.9f, 8.5f, 48), Malzeme(Asfalt), kok, V(0, 0.05f, 0), Vector3.one);
-        for (int i = 0; i < 2; i++)
-        {
-            Color c = i == 0 ? Kirmizi : Beyaz;
-            Parca("DisBordur", Halka("PistDisBordur" + i, 8.5f, 8.8f, 72, 2, i), Malzeme(c), kok, V(0, 0.09f, 0), Vector3.one);
-            Parca("IcBordur", Halka("PistIcBordur" + i, 5.6f, 5.9f, 48, 2, i), Malzeme(c), kok, V(0, 0.09f, 0), Vector3.one);
-        }
-
         // Başlangıç çizgisi ve ışıklı kapı, solda
         var kapi = Grup("BaslangicKapisi", kok, V(PistYaricapi, 0, 0));
         string[] dama = { "#.#.#.#.", ".#.#.#.#", "#.#.#.#." };
@@ -60,7 +49,7 @@ public static class HalisAdasi
         Carpisma(kapi, V(0, 4.4f, 0), V(4.3f, 2.2f, 0.6f));
 
         // Kırmızı-sarı takım bayrağı
-        var b = Grup("TakimBayragi", kok, V(10f, -Yukselti, 3.7f));
+        var b = Grup("TakimBayragi", kok, V(10f, -AdaKur.Yukselti, 3.7f));
         Parca("Direk", Silindir, Malzeme(Yelken), b, Vector3.zero, V(0.22f, 7.5f, 0.22f));
         Kutu("Kumas", Kirmizi, b, V(1.35f, 6.6f, 0), V(2.6f, 1.5f, 0.1f));
         Kutu("Arma", Sari, b, V(1.35f, 6.6f, 0), V(0.75f, 0.95f, 0.14f));
@@ -237,7 +226,7 @@ public static class HalisAdasi
         Carpisma(s, V(0, 2.4f, 0), V(3f, 4.8f, 2f));
 
         // Siyah beyaz bayrak, sağda
-        var b = Grup("SiyahBeyazBayrak", kok, V(-10f, -Yukselti, 3.7f));
+        var b = Grup("SiyahBeyazBayrak", kok, V(-10f, -AdaKur.Yukselti, 3.7f));
         Parca("Direk", Silindir, Malzeme(Yelken), b, Vector3.zero, V(0.22f, 7.5f, 0.22f));
         for (int i = 0; i < 5; i++) Kutu("Serit", i % 2 == 0 ? Siyah : Beyaz, b, V(0.31f + i * 0.52f, 6.6f, 0), V(0.52f, 1.7f, 0.1f));
 

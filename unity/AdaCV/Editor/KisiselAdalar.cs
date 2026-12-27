@@ -117,21 +117,10 @@ public static class KisiselAdalar
         }
     }
 
-    public static void Mert(Transform ada, Ada sahibi)
+    // Sıra, 4_Mert içindeki kişisel eşyalarla aynıdır.
+    public static List<(Transform, Transform)> Mert(Transform ada)
     {
-        // CV dosyası gelmeden de temanın açıklamaları çalışır.
-        Transform Durak(string ad, string cumle, float x, float z, Vector3 boy)
-        {
-            var t = Kose(ada, ad, x, z, boy);
-            var e = t.parent.gameObject.AddComponent<Esya>();
-            e.ada = sahibi;
-            e.govde = t;
-            e.sira = -1;
-            e.temaEsyasi = new KisiselEsya { ad = ad, cumle = cumle };
-            return t;
-        }
-
-        var saha = Durak("Galatasaray", "Maçı burada izliyoruz. Sarı deyince kırmızı diye bağırmayı unutma!", 0, -4, V(10, 7, 5));
+        var saha = Kose(ada, "Galatasaray", 0, -4, V(10, 7, 5));
         for (int i = -4; i <= 4; i++)
             Kutu("Cim", i%2 == 0 ? Yesil : Hex("268C58"), ada, V(i, 0.05f, 0), V(1, 0.1f, 8));
         foreach (int yon in new[] { -1, 1 })
@@ -156,15 +145,18 @@ public static class KisiselAdalar
         Kutu("Pano", Bordo, saha, V(0, 5.9f, -3.3f), V(9, 2.5f, 0.5f));
         Etiket(saha, "GALATASARAY", Altin, 6.35f, -3, 0.145f);
         Etiket(saha, "1 9 0 5", Color.white, 5.28f, -3, 0.12f);
-        Parca("Top", Kure, Malzeme(Color.white), saha, V(0, 1, 3.6f), Vector3.one*1.8f);
+        var top = Grup("MacTopu", saha, V(0, 0.84f, 4.6f));
+        // Yükseltilmiş dekorun dikey ölçeğini dengele.
+        top.localScale = V(1, ada.localScale.x / ada.localScale.y, 1);
+        Parca("Top", Kure, Malzeme(Color.white), top, Vector3.zero, Vector3.one*1.8f);
         for (int i = 0; i < 5; i++)
         {
             float a = i*Mathf.PI*0.4f;
-            Parca("Yama", Kure, Malzeme(Koyu), saha, V(0.68f*Mathf.Sin(a), 1+0.68f*Mathf.Cos(a), 4), Vector3.one*0.46f);
+            Parca("Yama", Kure, Malzeme(Koyu), top, V(0.68f*Mathf.Sin(a), 0.68f*Mathf.Cos(a), 0.4f), Vector3.one*0.46f);
         }
-        Parca("Yama", Kure, Malzeme(Koyu), saha, V(0, 1, 4.38f), Vector3.one*0.6f);
+        Parca("Yama", Kure, Malzeme(Koyu), top, V(0, 0, 0.78f), Vector3.one*0.6f);
 
-        var kol = Durak("FIFA", "Son bir maç diyeli üç saat oldu. Rövanş?", 7.2f, 0, V(5, 6, 2));
+        var kol = Kose(ada, "FIFA", 7.2f, 0, V(5, 6, 2));
         Yuvarlak(kol, "Kursu", Bordo, 0, 4.2f, 1);
         Yuvarlak(kol, "Serit", Altin, 1, 4.2f, 0.24f);
         Yuvarlak(kol, "Ayak", Koyu, 1.2f, 0.6f, 3);
@@ -178,7 +170,7 @@ public static class KisiselAdalar
         Kutu("Tabela", Bordo, kol, V(0, 5.8f, 0), V(4, 1.55f, 0.4f));
         Etiket(kol, "FIFA", Altin, 5.8f, 0.24f, 0.19f);
 
-        var masa = Durak("Devre arası", "Hamburgeri paylaşırım ama son patates benim!", -6.2f, 0, V(3.5f, 5, 3));
+        var masa = Kose(ada, "Devre arası", -6.2f, 0, V(3.5f, 5, 3));
         Yuvarlak(masa, "Tezgah", Bordo, 0, 3.5f, 2.2f);
         Yuvarlak(masa, "Tabak", Yelken, 2.2f, 3.7f, 0.2f);
         Yuvarlak(masa, "Ekmek", Kum, 2.4f, 3.2f, 0.41f);
@@ -187,11 +179,12 @@ public static class KisiselAdalar
         Yuvarlak(masa, "Domates", Tehlike, 3.52f, 3.2f, 0.23f);
         Yuvarlak(masa, "Marul", Yesil, 3.75f, 3.6f, 0.25f);
         Parca("Ekmek", Kure, Malzeme(Hex("EC9835")), masa, V(0, 4, 0), V(3.45f, 2, 3.45f));
-        var kola = Durak("Cola Zero", "Buz gibi bir Cola Zero varsa uzatmalara hazırım!", -9.2f, -1.5f, V(2.35f, 6, 2.35f));
+        var kola = Kose(ada, "Cola Zero", -9.2f, -1.5f, V(2.35f, 6, 2.35f));
         Yuvarlak(kola, "Kutu", Hex("211D29"), 0, 2.35f, 6);
         Yuvarlak(kola, "Kapak", Metal, 6, 2.22f, 0.17f);
         Yuvarlak(kola, "Kirmizi", Bordo, 3.3f, 2.39f, 1.5f);
         Etiket(kola, "COLA", Color.white, 4.05f, 1.22f, 0.095f);
         Etiket(kola, "ZERO", Color.white, 2.8f, 1.22f, 0.093f);
+        return new() { (saha.parent, saha), (kol.parent, kol), (masa.parent, masa), (kola.parent, kola) };
     }
 }

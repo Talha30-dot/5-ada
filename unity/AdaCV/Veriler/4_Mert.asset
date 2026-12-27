@@ -13,30 +13,44 @@ MonoBehaviour:
   m_Name: 4_Mert
   m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
   ad: Mert
-  unvan: "[B\xF6l\xFCm\xFCn ve s\u0131n\u0131f\u0131n]"
+  unvan: Mert Dündar · Bursa Uludağ Üniversitesi BÖTE
   tema: 3
   koruyucu: 0
-  renk: {r: 0.24705882, g: 0.6627451, b: 0.627451, a: 1}
+  renk: {r: 0.75, g: 0.09, b: 0.18, a: 1}
+  devinSozu: "Bir maç daha mı, kaptan? Bu sefer ev sahibi benim!"
+  esyalar:
+  - ad: Galatasaray
+    cumle: "Maçı burada izliyoruz. Sarı deyince kırmızı diye bağırmayı unutma!"
+    model: {fileID: 0}
+  - ad: FIFA
+    cumle: "Son bir maç diyeli üç saat oldu. Rövanş?"
+    model: {fileID: 0}
+  - ad: Devre arası
+    cumle: "Hamburgeri paylaşırım ama son patates benim!"
+    model: {fileID: 0}
+  - ad: Cola Zero
+    cumle: "Buz gibi bir Cola Zero varsa uzatmalara hazırım!"
+    model: {fileID: 0}
   karakterModeli: {fileID: 0}
   karakterAnimasyonu: {fileID: 0}
   bolumler:
-  - baslik: "E\u011Fitim"
-    ozet: "[Okulun ve b\xF6l\xFCm\xFCn, tek c\xFCmle]"
-    metin: "[\xDCniversite, b\xF6l\xFCm, y\u0131llar]\n\n[Lise, y\u0131llar]\n\n[\xD6ne \xE7\u0131kan dersler]"
+  - baslik: Eğitim
+    ozet: "2025’ten beri Bursa Uludağ Üniversitesinde BÖTE okuyorum."
+    metin: "Bursa Uludağ Üniversitesi\nBilgisayar ve Öğretim Teknolojileri Öğretmenliği\n2025 – Devam ediyor\n\nBandırma Ali Öztaylan Proje Anadolu İmam Hatip Lisesi\n2024"
     fotograflar: []
-  - baslik: Deneyim
-    ozet: "[En \xF6nemli deneyimin, tek c\xFCmle]"
-    metin: "[\u0130\u015F, staj ya da g\xF6n\xFCll\xFCl\xFCk: yer, tarih, ne yapt\u0131n]\n\n[Bir tane daha]"
+  - baslik: Hakkımda
+    ozet: "Yazılım ve eğitim teknolojileriyle ilgileniyorum."
+    metin: "Ben Mert Dündar. Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencisiyim. Programlama ve dijital araçlar konusunda kendimi geliştiriyorum. Eğitimde kullanılabilecek yeni teknolojileri takip ediyorum."
     fotograflar: []
-  - baslik: Projeler
-    ozet: "[En sevdi\u011Fin proje, tek c\xFCmle]"
-    metin: "[Proje ad\u0131: ne i\u015Fe yar\u0131yor, senin pay\u0131n ne, hangi ara\xE7lar]\n\n[Bir tane daha]"
+  - baslik: Beceriler
+    ozet: "Microsoft Office’i iyi düzeyde kullanıyorum. C ve Unity bilgim temel düzeyde."
+    metin: "İyi düzey\nMicrosoft Word, Excel ve PowerPoint\n\nTemel düzey\nC programlama, Unity ve Visual Studio Code\n\nKişisel yetkinlikler\nAraştırmaya ve öğrenmeye açığım. Problem çözerken analitik düşünmeye, zamanımı planlamaya ve ekip içinde sorumluluk almaya önem veriyorum."
     fotograflar: []
-  - baslik: Sertifikalar
-    ozet: "[Ka\xE7 sertifikan var, hangi alanda]"
-    metin: "[Sertifika ad\u0131, kurum, y\u0131l]\n\n[Foto\u011Fraflar\u0131n\u0131 bu b\xF6l\xFCm\xFCn Fotograflar listesine ekle]"
+  - baslik: Yabancı Dil
+    ozet: "İngilizce seviyem B1."
+    metin: "İngilizce\nB1 · Orta düzey"
     fotograflar: []
-  - baslik: "\u0130leti\u015Fim"
-    ozet: '[E-posta ya da LinkedIn]'
-    metin: "[E-posta]\n[LinkedIn ya da GitHub]\n\n[\xC7\u0131kt\u0131 internete konacaksa telefon ve ev adresi yazma]"
+  - baslik: İletişim
+    ozet: "Susurluk, Balıkesir · mertdndr10@gmail.com"
+    metin: "Mert Dündar\nSusurluk, Balıkesir\n\nmertdndr10@gmail.com"
     fotograflar: []

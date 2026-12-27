@@ -6,6 +6,7 @@ using static Atolye;
 /// <summary>Bir adayı kurar: zemin, tema süsleri, tabelalar, iskele, sis ve koruyucu.</summary>
 public static class AdaKur
 {
+    public const float Yukselti = 1.2f;
     const float Ust = 1.6f;   // ada yüzeyinin yüksekliği
     static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
 
@@ -39,19 +40,31 @@ public static class AdaKur
         // Dosya kimliği, CV'deki görünen ad değişse bile sabit kalır.
         bool talha = veri.name == "2_Talha" && veri.tema == AdaTemasi.Sehir;
         bool mert = veri.name == "4_Mert" && veri.tema == AdaTemasi.Doga;
-        if (talha) koseler = KisiselAdalar.Talha(sus);
-        else if (mert) KisiselAdalar.Mert(sus, ada);
-        else switch (veri.tema)
+        bool halis = veri.tema == AdaTemasi.Halis;
+        Color ana = halis ? Hex("D5001C") : talha ? Hex("09847D") : veri.renk;
+        Color ikinci = mert ? Hex("FFBF27") : Hex("F7F7F5");
+        var merkez = Platform(sus, ana, ikinci, halis);
+        if (halis) koseler = HalisAdasi.Kur(merkez);
+        else
         {
-            case AdaTemasi.Teknoloji: Teknoloji(sus, veri.renk); break;
-            case AdaTemasi.Sehir: Sehir(sus, veri.renk); break;
-            case AdaTemasi.Spor: Spor(sus, veri.renk); break;
-            case AdaTemasi.Doga: Doga(sus, veri.renk); break;
-            case AdaTemasi.Muzik: Muzik(sus, veri.renk); break;
-            case AdaTemasi.Halis: koseler = HalisAdasi.Kur(sus); break;
+            Bayraklar(sus, ana, ikinci);
+            // Köşeleri iç çime sığdır, çevredeki hareketli şeridi boş bırak.
+            var dekor = Grup("Dekor", merkez, V(0, 0.02f, talha ? 0.85f : 1.2f));
+            float olcek = mert ? 0.6f : talha ? 0.65f : 0.69f;
+            dekor.localScale = V(olcek, mert ? 0.79f : 0.82f, olcek);
+            if (talha) koseler = KisiselAdalar.Talha(dekor);
+            else if (mert) koseler = KisiselAdalar.Mert(dekor);
+            else switch (veri.tema)
+            {
+                case AdaTemasi.Teknoloji: Teknoloji(dekor, veri.renk); break;
+                case AdaTemasi.Sehir: Sehir(dekor, veri.renk); break;
+                case AdaTemasi.Spor: Spor(dekor, veri.renk); break;
+                case AdaTemasi.Doga: Doga(dekor, veri.renk); break;
+                case AdaTemasi.Muzik: Muzik(dekor, veri.renk); break;
+            }
+            Tur(merkez, ana, ikinci, veri.tema);
         }
 
-        if (!talha && !mert && veri.tema != AdaTemasi.Halis) Bayrak(kara, veri.renk);   // Halis'in kendi bayrakları var
         Karakter(veri, kara);
         Tabelalar(ada, kara);
         Esyalar(ada, kara, koseler);
@@ -80,11 +93,70 @@ public static class AdaKur
         return ada;
     }
 
-    static void Bayrak(Transform kok, Color renk)
+    // Her adada aynı set, Halis'in arabası için daha geniş asfalt.
+    static Transform Platform(Transform t, Color ana, Color ikinci, bool halis)
     {
-        var b = Grup("Bayrak", kok, V(-10f, Ust, 1.5f));
-        Parca("Direk", Silindir, Malzeme(Yelken), b, Vector3.zero, V(0.22f, 7.5f, 0.22f));
-        Kutu("Kumas", renk, b, V(1.35f, 6.6f, 0), V(2.6f, 1.5f, 0.1f));
+        var merkez = Grup("Merkez", t, V(0, Yukselti, -2.2f));
+        Parca("SetDuvari", Donel("PistSetDuvari", 48, 0, new Vector2(8.95f, -Yukselti - 0.6f), new Vector2(8.85f, -0.12f)), Malzeme(Kaya), merkez, Vector3.zero, Vector3.one);
+        Parca("SetUstu", Donel("PistSetUstu", 48, 0, new Vector2(8.95f, -0.12f), new Vector2(8.95f, 0)), Malzeme(Cim), merkez, Vector3.zero, Vector3.one);
+        float ic = halis ? 5.9f : 6.75f;
+        string tip = halis ? "Pist" : "Yol";
+        Parca("Asfalt", Halka(tip + "Asfalt", ic, 8.5f, 48), Malzeme(Hex("4A4F57")), merkez, V(0, 0.05f, 0), Vector3.one);
+        for (int i = 0; i < 2; i++)
+        {
+            var m = Malzeme(i == 0 ? ana : ikinci);
+            Parca("DisBordur", Halka("PistDisBordur" + i, 8.5f, 8.8f, 72, 2, i), m, merkez, V(0, 0.09f, 0), Vector3.one);
+            Parca("IcBordur", Halka(tip + "IcBordur" + i, ic - 0.3f, ic, 48, 2, i), m, merkez, V(0, 0.09f, 0), Vector3.one);
+        }
+        return merkez;
+    }
+
+    static void Bayraklar(Transform t, Color ana, Color ikinci)
+    {
+        foreach (int yon in new[] { -1, 1 })
+        {
+            var b = Grup("Bayrak", t, V(yon * 10f, 0, 1.5f));
+            Parca("Direk", Silindir, Malzeme(Yelken), b, Vector3.zero, V(0.22f, 7.5f, 0.22f));
+            for (int i = 0; i < 5; i++)
+                Kutu("Serit", i % 2 == 0 ? ana : ikinci, b, V(0.31f + i * 0.52f, 6.6f, 0), V(0.52f, 1.7f, 0.1f));
+        }
+    }
+
+    static void Tur(Transform merkez, Color ana, Color ikinci, AdaTemasi tema)
+    {
+        var tur = Grup("Tur", merkez);
+        var donus = tur.gameObject.AddComponent<Donen>();
+        donus.hiz = V(0, 30, 0);
+        donus.salinim = 0;
+        var t = Grup("Simge", tur, V(0, 0.82f, 7.62f));
+        if (tema == AdaTemasi.Sehir)
+        {
+            // Küçük devriye robotu
+            Kutu("Robot", Yelken, t, Vector3.zero, V(1.65f, 1.15f, 1.12f));
+            Kutu("Vizor", Lacivert, t, V(0, 0, 0.57f), V(1.43f, 0.73f, 0.08f));
+            foreach (int yon in new[] { -1, 1 })
+            {
+                Kutu("Goz", Hex("54FBE0"), t, V(yon * 0.36f, 0, 0.63f), V(0.17f, 0.32f, 0.05f));
+                Kutu("Kulak", ana, t, V(yon * 0.91f, 0, 0), V(0.24f, 0.62f, 0.6f));
+            }
+            Kutu("Anten", Metal, t, V(0, 0.76f, 0), V(0.08f, 0.4f, 0.08f));
+            Parca("Isik", Kure, Malzeme(Vurgu), t, V(0, 1, 0), Vector3.one * 0.32f);
+        }
+        else if (tema == AdaTemasi.Muzik)
+        {
+            Parca("Nota", Kure, Malzeme(Vurgu), t, V(-0.3f, -0.2f, 0), V(1.2f, 0.85f, 0.8f));
+            Kutu("Sap", Vurgu, t, V(0.2f, 0.4f, 0), V(0.22f, 1.45f, 0.23f));
+            Kutu("Kuyruk", Vurgu, t, V(0.54f, 0.97f, 0), V(0.8f, 0.3f, 0.25f), V(0, 0, -22));
+        }
+        else
+        {
+            var yuvarlan = t.gameObject.AddComponent<Donen>();
+            yuvarlan.hiz = V(0, 0, -300);
+            yuvarlan.salinim = 0;
+            Parca("Top", Kure, Malzeme(ikinci), t, Vector3.zero, Vector3.one * 1.56f);
+            foreach (var yon in new[] { Vector3.up, Vector3.down, Vector3.left, Vector3.right, Vector3.forward, Vector3.back })
+                Parca("Benek", Kure, Malzeme(ana), t, yon * 0.65f, V(0.57f, 0.57f, 0.57f));
+        }
     }
 
     static void Karakter(KisiVerisi veri, Transform kok)
@@ -257,6 +329,24 @@ public static class AdaKur
 
     static void Spor(Transform t, Color renk)
     {
+        // Kale arkasındaki skorbord ve saha aydınlatması.
+        var pano = Grup("Skorbord", t, V(0, 5.6f, -7.2f));
+        Kutu("Cerceve", renk, pano, Vector3.zero, V(6.8f, 2.9f, 0.4f));
+        Kutu("Ekran", Koyu, pano, V(0, 0, 0.21f), V(6.5f, 2.6f, 0.08f));
+        foreach (int yon in new[] { -1, 1 })
+        {
+            Kutu("Destek", Metal, pano, V(yon * 2, -3.5f, 0), V(0.24f, 4.2f, 0.24f));
+            string skor = yon > 0 ? "03" : "01";
+            Parca("Skor", PikselYazi(skor), Malzeme(yon > 0 ? Vurgu : Yelken), pano,
+                V(yon * 1.6f, 0, 0.28f), Vector3.one * 0.32f);
+            Kutu("Nokta", Yelken, pano, V(0, yon * 0.39f, 0.28f), Vector3.one * 0.22f);
+
+            var kule = Grup("Projektor", t, V(yon * 5.3f, 0, -6.4f), V(0, -yon * 18, 0));
+            Kutu("Direk", Metal, kule, V(0, 3.5f, 0), V(0.26f, 7, 0.26f));
+            Kutu("Kasa", Koyu, kule, V(0, 7, 0), V(2.4f, 1.6f, 0.32f));
+            for (int i = 0; i < 6; i++)
+                Kutu("Lamba", Yelken, kule, V((i%3-1)*0.74f, 6.64f+i/3*0.72f, 0.19f), V(0.61f, 0.61f, 0.1f));
+        }
         Kutu("Saha", Yesil, t, V(0, 0.05f, -2.6f), V(13f, 0.12f, 8f));
         foreach (float x in new[] { -6.2f, 0f, 6.2f }) Kutu("Cizgi", Yelken, t, V(x, 0.12f, -2.6f), V(0.18f, 0.04f, 7.4f));
         foreach (float z in new[] { -6.2f, 1f }) Kutu("Cizgi", Yelken, t, V(0, 0.12f, z), V(12.5f, 0.04f, 0.18f));
@@ -265,13 +355,13 @@ public static class AdaKur
         Kutu("Ust", Yelken, kale, V(0, 3.4f, 0), V(5.85f, 0.25f, 0.25f));
         for (int i = 1; i < 8; i++) Kutu("Ag", Hex("D5E2E6"), kale, V(-2.8f + i * 0.7f, 1.7f, -0.8f), V(0.05f, 3.3f, 0.05f));
         for (int i = 1; i < 5; i++) Kutu("Ag", Hex("D5E2E6"), kale, V(0, i * 0.7f, -0.8f), V(5.6f, 0.05f, 0.05f));
-        Parca("Top", Kure, Malzeme(Yelken), t, V(1.7f, 1.05f, -2f), Vector3.one * 2f, V(20, 30, 0));
+        Parca("Top", Kure, Malzeme(Yelken), t, V(1.7f, 1, -2f), V(2, 1.68f, 2));
         var pota = Grup("Pota", t, V(-7f, 0, -2.6f), V(0, 35, 0));
         Kutu("Direk", Metal, pota, V(0, 2.6f, 0), V(0.35f, 5.2f, 0.35f));
         Kutu("Panya", Yelken, pota, V(0, 5.4f, 0.3f), V(3f, 2f, 0.18f));
         Kutu("Kare", renk, pota, V(0, 5.1f, 0.42f), V(1f, 0.8f, 0.06f));
         Parca("Cember", Silindir, Malzeme(Tehlike), pota, V(0, 4.5f, 1.1f), V(1.3f, 0.14f, 1.3f));
-        Parca("BasketTopu", Kure, Malzeme(Hex("E8833A")), t, V(-5f, 0.75f, 0.6f), Vector3.one * 1.4f);
+        Parca("BasketTopu", Kure, Malzeme(Hex("E8833A")), t, V(-5f, 0.75f, 0.6f), V(1.4f, 1.18f, 1.4f));
         var k = Grup("Kursu", t, V(6.6f, 0, -1.4f), V(0, -25, 0));
         float[] y = { 1.2f, 1.9f, 0.8f };
         for (int i = 0; i < 3; i++) Kutu("Basamak", i == 1 ? Vurgu : renk, k, V((i - 1) * 1.45f, y[i] / 2, 0), V(1.4f, y[i], 1.5f));
