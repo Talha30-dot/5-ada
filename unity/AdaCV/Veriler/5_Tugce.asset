@@ -14,9 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
   ad: "Tu\u011F\xE7e"
   unvan: "Uluda\u011F \xDCniversitesi B\xD6TE \xF6\u011Frencisi"
-  tema: 4
+  tema: 7
   koruyucu: 4
   renk: {r: 0.23921569, g: 0.49019608, b: 0.8784314, a: 1}
+  ozelZemin: 0
+  zeminRengi: {r: 0.55, g: 0.76, b: 0.4, a: 1}
+  devinSozu: 
+  esyalar:
+  - ad: Resim
+    cumle: "Tuvalimi ve f\u0131r\xE7alar\u0131m\u0131 al\u0131p resim yapmay\u0131 \xE7ok seviyorum."
+    model: {fileID: 0}
+  - ad: "Foto\u011Fraf"
+    cumle: "Foto\u011Fraf \xE7ekinmeyi \xE7ok seviyorum."
+    model: {fileID: 0}
+  - ad: Formula 1
+    cumle: "Formula 1'i \xE7ok seviyorum."
+    model: {fileID: 0}
   karakterModeli: {fileID: 0}
   karakterAnimasyonu: {fileID: 0}
   bolumler:

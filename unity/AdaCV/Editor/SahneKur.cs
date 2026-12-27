@@ -32,7 +32,7 @@ public static class SahneKur
         Kisi("2_Talha", "Talha", "[Bölümün ve sınıfın]", AdaTemasi.Sehir, KoruyucuTuru.KopekBaligi, "F2A541");
         Kisi("3_Berkant", "Berkant", "[Bölümün ve sınıfın]", AdaTemasi.Spor, KoruyucuTuru.Yengec, "E8583E");
         Kisi("4_Mert", "Mert", "[Bölümün ve sınıfın]", AdaTemasi.Doga, KoruyucuTuru.Ahtapot, "3FA9A0");
-        Kisi("5_Tugce", "Tuğçe", "[Bölümün ve sınıfın]", AdaTemasi.Muzik, KoruyucuTuru.Denizanasi, "3D7DE0");
+        Kisi("5_Tugce", "Tuğçe", "[Bölümün ve sınıfın]", AdaTemasi.Tugce, KoruyucuTuru.Denizanasi, "3D7DE0");
         AssetDatabase.SaveAssets();
     }
 

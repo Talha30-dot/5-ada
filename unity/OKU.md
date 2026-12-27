@@ -17,7 +17,7 @@ Beş CV'ye de bakana, adına düzenlenmiş **Kaptanlık Belgesi** çıkar. Oyunu
 
 | Alan | Ne yapar |
 |---|---|
-| Tema | Adanın süsleri: Teknoloji, Sehir, Spor, Doga, Muzik. `Halis` yalnız Halis'in adası içindir |
+| Tema | Adanın süsleri: Teknoloji, Sehir, Spor, Doga, Muzik. `Halis`, `Berkant` ve `Tugce` yalnız o kişilerin adası içindir |
 | Koruyucu | Adanın devi: Ahtapot, KopekBaligi, Yengec, Robot, Denizanasi |
 | Unvan | Ada başlığında ve belgede imzanın altında görünür |
 | Renk | Bayrak, tabela altlıkları ve listedeki renk |

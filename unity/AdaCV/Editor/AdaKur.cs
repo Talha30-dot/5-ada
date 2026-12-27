@@ -21,7 +21,7 @@ public static class AdaKur
 
         var zemin = Grup("Zemin", kara);
         Parca("Kumsal", Donel("Kumsal", 22, 0.05f, new Vector2(16f, -2.5f), new Vector2(14.2f, 0.5f), new Vector2(12.6f, 1.15f)), Malzeme(Kum), zemin, V(0, 0, 0), Vector3.one);
-        Color yuzey = veri.ozelZemin ? veri.zeminRengi : veri.tema == AdaTemasi.Sehir ? Hex("B9C0C4") : veri.tema == AdaTemasi.Teknoloji ? Hex("5B6B8C") : veri.tema == AdaTemasi.Muzik ? Hex("D79AB4") : Cim;
+        Color yuzey = veri.ozelZemin ? veri.zeminRengi : veri.tema == AdaTemasi.Sehir ? Hex("B9C0C4") : veri.tema == AdaTemasi.Teknoloji ? Hex("5B6B8C") : veri.tema == AdaTemasi.Muzik ? Hex("D79AB4") : veri.tema == AdaTemasi.Tugce ? Hex("B9A6DE") : Cim;
         Parca("Yuzey", Donel("Yuzey", 18, 0.03f, new Vector2(12.4f, 0.9f), new Vector2(11.6f, Ust)), Malzeme(yuzey), zemin, Vector3.zero, Vector3.one);
         for (int i = 0; i < 9; i++)
         {
@@ -52,9 +52,10 @@ public static class AdaKur
             case AdaTemasi.Muzik: Muzik(sus, veri.renk); break;
             case AdaTemasi.Halis: koseler = HalisAdasi.Kur(sus); break;
             case AdaTemasi.Berkant: koseler = BerkantAdasi.Kur(sus); break;
+            case AdaTemasi.Tugce: koseler = TugceAdasi.Kur(sus); break;
         }
 
-        if (!talha && !mert && !berkant && veri.tema != AdaTemasi.Halis) Bayrak(kara, veri.renk);   // Özel adaların kendi bayrakları var
+        if (koseler.Count == 0) Bayrak(kara, veri.renk);   // kişiye özel adaların kendi süsleri var
         Karakter(veri, kara);
         Tabelalar(ada, kara);
         Esyalar(ada, kara, koseler);
