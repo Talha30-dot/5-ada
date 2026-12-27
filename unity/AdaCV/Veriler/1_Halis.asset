@@ -34,22 +34,22 @@ MonoBehaviour:
   karakterAnimasyonu: {fileID: 0}
   bolumler:
   - baslik: "E\u011Fitim"
-    ozet: "[Okulun ve b\xF6l\xFCm\xFCn, tek c\xFCmle]"
-    metin: "[\xDCniversite, b\xF6l\xFCm, y\u0131llar]\n\n[Lise, y\u0131llar]\n\n[\xD6ne \xE7\u0131kan dersler]"
+    ozet: "Uluda\u011F \xDCniversitesi'nde B\xD6TE, Anadolu \xDCniversitesi'nde Yapay Zeka Destekli Kodlama okuyorum."
+    metin: "Bilgisayar ve \xD6\u011Fretim Teknolojileri \xD6\u011Fretmenli\u011Fi\nUluda\u011F \xDCniversitesi, Lisans\n2025 - 2029\n\nYapay Zeka Destekli Kodlama\nAnadolu \xDCniversitesi, \xD6nlisans (A\xE7\u0131k\xF6\u011Fretim)\n2026 - 2027"
     fotograflar: []
-  - baslik: Deneyim
-    ozet: "[En \xF6nemli deneyimin, tek c\xFCmle]"
-    metin: "[\u0130\u015F, staj ya da g\xF6n\xFCll\xFCl\xFCk: yer, tarih, ne yapt\u0131n]\n\n[Bir tane daha]"
+  - baslik: "Deneyim"
+    ozet: "Dijital Oyun Tasar\u0131m\u0131 Toplulu\u011Fu'nda Y\xF6netim Kurulu \xDCyesi ve Etkinlik Departman Ba\u015Fkan\u0131y\u0131m."
+    metin: "Uluda\u011F \xDCniversitesi Dijital Oyun Tasar\u0131m\u0131 Toplulu\u011Fu\nY\xF6netim Kurulu \xDCyesi, Etkinlik Departman Ba\u015Fkan\u0131\nEkim 2026 - Halen\nTopluluk etkinliklerinin planlanmas\u0131 ve organizasyonu, etkinlik ekibinin koordinasyonu.\n\nBursa Game Jam\nOrganizasyon Ekibi\n11 - 13 Aral\u0131k 2026\n80 kat\u0131l\u0131mc\u0131l\u0131 etkinli\u011Fin 12 ki\u015Filik organizasyon ekibinde genel organizasyon \xE7al\u0131\u015Fmalar\u0131nda ve oyunlar\u0131n puanlanmas\u0131 s\u0131ras\u0131nda g\xF6rev alma."
     fotograflar: []
-  - baslik: Projeler
-    ozet: "[En sevdi\u011Fin proje, tek c\xFCmle]"
-    metin: "[Proje ad\u0131: ne i\u015Fe yar\u0131yor, senin pay\u0131n ne, hangi ara\xE7lar]\n\n[Bir tane daha]"
+  - baslik: "Beceriler"
+    ozet: "Unity, 3D tasar\u0131m ve dijital oyun kodlama. \u0130ngilizce B2."
+    metin: "Beceriler\nUnity\n3D Tasar\u0131m\nDijital Oyun Kodlama\nProgramlama ve Komut Dilleri\nProje Haz\u0131rlama\n\nDiller\n\u0130ngilizce: OPT B2"
     fotograflar: []
-  - baslik: Sertifikalar
-    ozet: "[Ka\xE7 sertifikan var, hangi alanda]"
-    metin: "[Sertifika ad\u0131, kurum, y\u0131l]\n\n[Foto\u011Fraflar\u0131n\u0131 bu b\xF6l\xFCm\xFCn Fotograflar listesine ekle]"
+  - baslik: "Sertifikalar"
+    ozet: "T3 Vakf\u0131 \u0130nsans\u0131z Hava Arac\u0131 E\u011Fitimi, giri\u015Fimcilik ve kariyer seminerleri."
+    metin: "\u0130nsans\u0131z Hava Arac\u0131 E\u011Fitimi\nT3 Vakf\u0131, 2026\n\n\xD6\u011Frencilerin Kariyer Yolculu\u011Funda Sorunlar Semineri\n2026\n\n\u0130\u015F D\xFCnyas\u0131nda Karar Vermek ve Fark Yaratmak Semineri\n2025\n\nBa\u015Flang\u0131c\u0131n\u0131 De\u011Fi\u015Ftir Semineri\n2025\n\nJunior Chamber International\n2023 - 2024\n\nESP (The Entrepreneurial Skills Pass)\nJunior Achievement, 2020 - 2021"
     fotograflar: []
   - baslik: "\u0130leti\u015Fim"
-    ozet: '[E-posta ya da LinkedIn]'
-    metin: "[E-posta]\n[LinkedIn ya da GitHub]\n\n[\xC7\u0131kt\u0131 internete konacaksa telefon ve ev adresi yazma]"
+    ozet: "sagirhaliscan@gmail.com"
+    metin: "E-posta: sagirhaliscan@gmail.com\n\u015Eehir: Bursa"
     fotograflar: []

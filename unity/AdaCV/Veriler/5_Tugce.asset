@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 5_Tugce
   m_EditorClassIdentifier: Assembly-CSharp::KisiVerisi
   ad: "Tu\u011F\xE7e"
-  unvan: "[B\xF6l\xFCm\xFCn ve s\u0131n\u0131f\u0131n]"
+  unvan: "Uluda\u011F \xDCniversitesi B\xD6TE \xF6\u011Frencisi"
   tema: 4
   koruyucu: 4
   renk: {r: 0.23921569, g: 0.49019608, b: 0.8784314, a: 1}
@@ -21,22 +21,22 @@ MonoBehaviour:
   karakterAnimasyonu: {fileID: 0}
   bolumler:
   - baslik: "E\u011Fitim"
-    ozet: "[Okulun ve b\xF6l\xFCm\xFCn, tek c\xFCmle]"
-    metin: "[\xDCniversite, b\xF6l\xFCm, y\u0131llar]\n\n[Lise, y\u0131llar]\n\n[\xD6ne \xE7\u0131kan dersler]"
+    ozet: "Bursa Uluda\u011F \xDCniversitesi'nde Bilgisayar ve \xD6\u011Fretim Teknolojileri \xD6\u011Fretmenli\u011Fi okuyorum."
+    metin: "Bilgisayar ve \xD6\u011Fretim Teknolojileri \xD6\u011Fretmenli\u011Fi\nBursa Uluda\u011F \xDCniversitesi, Lisans\n2025 - Halen\nGenel not ortalamas\u0131: 2,82\n\nTopluluklar\nDijital Oyun Tasar\u0131m\u0131 Toplulu\u011Fu\nSosyoloji Toplulu\u011Fu\nGen\xE7 G\xF6n\xFCll\xFCler Toplulu\u011Fu"
     fotograflar: []
-  - baslik: Deneyim
-    ozet: "[En \xF6nemli deneyimin, tek c\xFCmle]"
-    metin: "[\u0130\u015F, staj ya da g\xF6n\xFCll\xFCl\xFCk: yer, tarih, ne yapt\u0131n]\n\n[Bir tane daha]"
+  - baslik: "Deneyim"
+    ozet: "Dijital Oyun Tasar\u0131m\u0131 Toplulu\u011Fu'nun Sosyal Medya Departman\u0131nda Y\xF6netim Kurulu \xDCyesiyim."
+    metin: "Uluda\u011F \xDCniversitesi Dijital Oyun Tasar\u0131m\u0131 Toplulu\u011Fu\nY\xF6netim Kurulu \xDCyesi, Sosyal Medya Departman\u0131\nEkim 2026 - Halen\nSosyal medya i\xE7in i\xE7erik \xFCretimi ve topluluk dergisinin y\xF6netimi.\n\nBursa Game Jam\nOrganizasyon Ekibi\n11 - 13 Aral\u0131k 2026\n80 kat\u0131l\u0131mc\u0131l\u0131 etkinli\u011Fin 12 ki\u015Filik organizasyon ekibinde genel organizasyon \xE7al\u0131\u015Fmalar\u0131nda g\xF6rev alma ve a\xE7\u0131l\u0131\u015F konu\u015Fmas\u0131n\u0131 yapma."
     fotograflar: []
-  - baslik: Projeler
-    ozet: "[En sevdi\u011Fin proje, tek c\xFCmle]"
-    metin: "[Proje ad\u0131: ne i\u015Fe yar\u0131yor, senin pay\u0131n ne, hangi ara\xE7lar]\n\n[Bir tane daha]"
+  - baslik: "Beceriler"
+    ozet: "Photoshop, Unity, Blender, Canva ve VS Code kullan\u0131yorum."
+    metin: "Programlar\nAdobe Photoshop\nUnity\nBlender\nCanva\nVS Code\n\nKi\u015Fisel Beceriler\nEkip \xE7al\u0131\u015Fmas\u0131na uyum\nS\xFCre\xE7 y\xF6netimi\nYarat\u0131c\u0131l\u0131k\nDetaylara dikkat\nD\xFCzenli \xE7al\u0131\u015Fma"
     fotograflar: []
-  - baslik: Sertifikalar
-    ozet: "[Ka\xE7 sertifikan var, hangi alanda]"
-    metin: "[Sertifika ad\u0131, kurum, y\u0131l]\n\n[Foto\u011Fraflar\u0131n\u0131 bu b\xF6l\xFCm\xFCn Fotograflar listesine ekle]"
+  - baslik: "Diller"
+    ozet: "\u0130ngilizce B1+, Frans\u0131zca A2."
+    metin: "\u0130ngilizce: B1+\nFrans\u0131zca: A2"
     fotograflar: []
   - baslik: "\u0130leti\u015Fim"
-    ozet: '[E-posta ya da LinkedIn]'
-    metin: "[E-posta]\n[LinkedIn ya da GitHub]\n\n[\xC7\u0131kt\u0131 internete konacaksa telefon ve ev adresi yazma]"
+    ozet: "tugceeaakmese@gmail.com"
+    metin: "E-posta: tugceeaakmese@gmail.com\n\u015Eehir: Bursa"
     fotograflar: []
